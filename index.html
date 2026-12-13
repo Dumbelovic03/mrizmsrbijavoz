@@ -4,234 +4,129 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gavrilo Mrzi Srbijavoz</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#03071e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* ── Colorhunt palette ── */
-      --red:       #DB1A1A;   /* akcent, dugme dir-A, upozorenja        */
-      --cream:     #FFF6F6;   /* glavni tekst                           */
-      --teal:      #8CC7C4;   /* destinacije dir-A, highlights          */
-      --deep:      #2C687B;   /* pozadina, kartice                      */
-
-      /* ── Izvedene nijanse ── */
-      --bg:        #1A3D49;   /* body bg — malo tamnija od --deep       */
-      --mid:       #234F5E;   /* kartice, modali                        */
-      --border:    #2E6070;   /* linije                                 */
-      --dim:       #6A9EAA;   /* placeholder tekst, muted               */
-
-      --teal-dim:  rgba(140,199,196,0.13);
-      --red-dim:   rgba(219,26,26,0.13);
-
-      /* dir-B boja — topla narandžasto-krem iz palete */
-      --warm:      #E8856A;   /* suprotni smer — kontrasna toplina      */
-      --warm-dim:  rgba(232,133,106,0.13);
+      /* Coolors palette, supplied by the project owner */
+      --navy:#03071e; --wine:#370617; --burgundy:#6a040f; --crimson:#9d0208;
+      --red:#d00000; --vermilion:#dc2f02; --orange:#e85d04; --amber:#f48c06;
+      --gold:#faa307; --yellow:#ffba08;
+      --bg:var(--navy); --surface:#101326; --surface-raised:#171729;
+      --text:#fff7ed; --dim:#b9b3b9; --border:rgba(255,186,8,.15);
+      --accent:var(--yellow); --accent-b:#ff9470; --radius:24px;
+      --body-font:'Manrope',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+      --display-font:'Space Grotesk',var(--body-font);
+      color-scheme:dark;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background: var(--bg);
-      color: var(--cream);
-      font-family: 'IBM Plex Mono', monospace;
-      min-height: 100vh;
-      display: flex; flex-direction: column; align-items: center;
-      overflow-x: hidden;
-    }
-
-    /* suptilni šum/tekstura */
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background:
-        repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.05) 2px,rgba(0,0,0,0.05) 4px),
-        radial-gradient(ellipse at 20% 0%, rgba(44,104,123,0.4) 0%, transparent 60%),
-        radial-gradient(ellipse at 80% 100%, rgba(219,26,26,0.08) 0%, transparent 50%);
-      pointer-events: none; z-index: 1000;
-    }
-
-    /* ── HEADER ── */
-    header {
-      width: 100%; padding: 16px 20px 12px;
-      text-align: center;
-      border-bottom: 2px solid var(--border);
-      position: relative;
-      background: linear-gradient(180deg, rgba(26,61,73,0) 0%, rgba(26,61,73,0) 100%);
-    }
-
-    .info-btn {
-      position: absolute; top: 16px; right: 16px;
-      background: transparent;
-      border: 1.5px solid var(--dim); color: var(--dim);
-      font-family: 'IBM Plex Mono', monospace; font-size: .6rem; letter-spacing: .2em;
-      padding: 5px 10px; cursor: pointer; outline: none;
-      -webkit-tap-highlight-color: transparent;
-      transition: border-color .15s, color .15s;
-    }
-    .info-btn:hover { border-color: var(--teal); color: var(--teal); }
-
-    .logo-text {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2.2rem, 8vw, 4.5rem);
-      letter-spacing: .05em; line-height: 1;
-      color: var(--red);
-      text-shadow: 3px 3px 0 #8B0000, 1px 1px 0 #8B0000;
-    }
-
-    .logo-sub { font-size: .6rem; letter-spacing: .25em; text-transform: uppercase; color: var(--dim); margin-top: 5px; }
-    .blink { animation: blink 1.2s step-end infinite; }
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
-
-    /* ── MODAL ── */
-    .modal-overlay {
-      display: none; position: fixed; inset: 0;
-      background: rgba(10,25,30,.92); z-index: 500;
-      align-items: center; justify-content: center; padding: 20px;
-    }
-    .modal-overlay.open { display: flex; }
-
-    .modal {
-      background: var(--mid); border: 2px solid var(--border);
-      max-width: 460px; width: 100%; padding: 24px; position: relative;
-      animation: slideUp .2s ease;
-    }
-    .modal::before { content:''; position:absolute; top:-2px; left:-2px; width:20px; height:20px; border-top:2px solid var(--teal); border-left:2px solid var(--teal); }
-    .modal::after  { content:''; position:absolute; bottom:-2px; right:-2px; width:20px; height:20px; border-bottom:2px solid var(--teal); border-right:2px solid var(--teal); }
-    .modal-title { font-family:'Bebas Neue',sans-serif; font-size:1.9rem; color:var(--teal); letter-spacing:.08em; margin-bottom:16px; }
-    .modal-body { font-size:.71rem; line-height:1.95; color:var(--cream); letter-spacing:.04em; }
-    .modal-body p { margin-bottom:10px; }
-    .modal-body .warn { color:var(--red); }
-    .modal-body .acc  { color:var(--teal); }
-    .modal-body .muted { color:var(--dim); font-size:.63rem; }
-    .modal-close {
-      margin-top:20px; width:100%; background:transparent;
-      border:1.5px solid var(--dim); color:var(--dim);
-      font-family:'IBM Plex Mono',monospace; font-size:.68rem; letter-spacing:.2em;
-      padding:10px; cursor:pointer; outline:none;
-      transition:border-color .15s,color .15s;
-    }
-    .modal-close:hover { border-color:var(--teal); color:var(--teal); }
-
-    /* ── CLOCK ── */
-    .clock-section { width:100%; max-width:500px; padding:20px 20px 0; text-align:center; }
-    .current-time {
-      font-family:'Bebas Neue',sans-serif;
-      font-size: clamp(5rem,24vw,9rem);
-      letter-spacing:.06em; line-height:1;
-      color: var(--cream);
-      text-shadow: 0 0 40px rgba(140,199,196,0.2), 0 0 80px rgba(140,199,196,0.08);
-    }
-    .current-date { font-size:.68rem; color:var(--dim); letter-spacing:.22em; text-transform:uppercase; margin-top:4px; }
-
-    /* ── DIRECTION TOGGLE ── */
-    .dir-toggle { width:100%; max-width:500px; padding:0 20px; margin-top:18px; display:flex; gap:8px; }
-    .dir-btn {
-      flex:1; background:transparent; border:1.5px solid var(--border); color:var(--dim);
-      font-family:'IBM Plex Mono',monospace; font-size:.6rem; letter-spacing:.1em;
-      text-transform:uppercase; padding:10px 8px; cursor:pointer; outline:none;
-      -webkit-tap-highlight-color:transparent; transition:all .15s; line-height:1.5; text-align:center;
-    }
-    .dir-btn.active-a { border-color:var(--teal);  color:var(--teal);  background:var(--teal-dim); }
-    .dir-btn.active-b { border-color:var(--warm);  color:var(--warm);  background:var(--warm-dim); }
-    .dir-btn:hover:not(.active-a):not(.active-b) { border-color:var(--dim); color:var(--cream); }
-
-    /* ── BUTTON ── */
-    .btn-container { width:100%; max-width:500px; padding:14px 20px 20px; }
-    .btn-main {
-      width:100%; border:none;
-      font-family:'Bebas Neue',sans-serif; font-size:clamp(2rem,8vw,3.2rem);
-      letter-spacing:.1em; padding:20px 56px 16px 20px; cursor:pointer; position:relative;
-      transition:transform .08s,box-shadow .08s; outline:none;
-      -webkit-tap-highlight-color:transparent; text-align:left;
-    }
-    .btn-main.dir-a { background:var(--red); color:var(--cream); box-shadow:6px 6px 0 #8B0000; }
-    .btn-main.dir-a:hover  { transform:translate(-2px,-2px); box-shadow:8px 8px 0 #8B0000; }
-    .btn-main.dir-a:active { transform:translate(4px,4px);   box-shadow:2px 2px 0 #8B0000; }
-    .btn-main.dir-b { background:var(--warm); color:#1A1A1A; box-shadow:6px 6px 0 #9A4030; }
-    .btn-main.dir-b:hover  { transform:translate(-2px,-2px); box-shadow:8px 8px 0 #9A4030; }
-    .btn-main.dir-b:active { transform:translate(4px,4px);   box-shadow:2px 2px 0 #9A4030; }
-    .btn-main::after { content:'🚂'; font-size:1.5rem; position:absolute; right:18px; top:50%; transform:translateY(-50%); }
-
-    /* ── RESULTS ── */
-    .result-container { width:100%; max-width:500px; padding:0 20px 20px; display:none; }
-    .result-container.visible { display:block; animation:slideUp .3s ease; }
-    @keyframes slideUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
-
-    .weekend-warning {
-      background: var(--red-dim); border:1px solid var(--red);
-      padding:12px 16px; font-size:.7rem; color:#FF7070;
-      letter-spacing:.04em; line-height:1.7; margin-bottom:14px; display:none;
-    }
-    .weekend-warning.visible { display:block; }
-
-    /* ── NEXT TRAIN CARD ── */
-    .result-card {
-      background: var(--mid); border:2px solid var(--border);
-      padding:20px; position:relative; margin-bottom:12px;
-    }
-    .result-card::before { content:''; position:absolute; top:-2px; left:-2px; width:16px; height:16px; border-top:2px solid var(--teal); border-left:2px solid var(--teal); }
-    .result-card::after  { content:''; position:absolute; bottom:-2px; right:-2px; width:16px; height:16px; border-bottom:2px solid var(--teal); border-right:2px solid var(--teal); }
-    .result-card.dir-b::before { border-top-color:var(--warm); border-left-color:var(--warm); }
-    .result-card.dir-b::after  { border-bottom-color:var(--warm); border-right-color:var(--warm); }
-
-    .result-label { font-size:.58rem; letter-spacing:.3em; text-transform:uppercase; color:var(--dim); margin-bottom:8px; }
-
-    .next-train-time {
-      font-family:'Bebas Neue',sans-serif; font-size:clamp(3rem,14vw,6rem);
-      letter-spacing:.05em; line-height:1; color:var(--teal);
-    }
-    .next-train-time.dir-b { color:var(--warm); }
-
-    .wait-line { font-size:.83rem; color:var(--dim); margin-top:6px; }
-    .wait-line span { color:var(--cream); font-weight:700; }
-
-    .destination-badge {
-      display:inline-block; margin-top:14px; padding:6px 14px;
-      font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; font-weight:700; border:1.5px solid;
-    }
-    .dest-batajnica { color:var(--teal);  border-color:var(--teal);  background:var(--teal-dim); }
-    .dest-resnik    { color:#7EC8E3;      border-color:#7EC8E3;      background:rgba(126,200,227,0.1); }
-    .dest-ovca      { color:var(--warm);  border-color:var(--warm);  background:var(--warm-dim); }
-
-    .route-line { font-size:.7rem; color:var(--dim); margin-top:10px; }
-    .route-line .sta { color:var(--cream); }
-
-    .divider { border:none; border-top:1px solid var(--border); margin:14px 0; }
-    .next-up-label { font-size:.58rem; letter-spacing:.3em; text-transform:uppercase; color:var(--dim); margin-bottom:8px; }
-
-    /* ── UPCOMING LIST ── */
-    .train-row {
-      display:flex; align-items:center; justify-content:space-between;
-      padding:8px 0; border-bottom:1px solid var(--border);
-    }
-    .train-row:last-child { border-bottom:none; }
-    .train-time-sm { font-family:'Bebas Neue',sans-serif; font-size:1.55rem; letter-spacing:.05em; color:var(--cream); opacity:.55; }
-    .train-dest-sm { font-size:.62rem; letter-spacing:.13em; text-transform:uppercase; }
-    .dest-b { color:var(--teal); }
-    .dest-r { color:#7EC8E3; }
-    .dest-o { color:var(--warm); }
-    .train-wait-sm { font-size:.65rem; color:var(--dim); text-align:right; white-space:nowrap; }
-
-    .no-trains { text-align:center; padding:28px 0; color:var(--dim); font-size:.78rem; letter-spacing:.08em; line-height:1.9; }
-    .no-trains .emoji { font-size:2.5rem; display:block; margin-bottom:10px; }
-
-    /* ── QUOTE ── */
-    .quote-strip { width:100%; max-width:500px; padding:0 20px; margin-bottom:4px; }
-    .quote-inner {
-      padding:14px 18px; background:var(--mid);
-      border:1px solid var(--border); border-left:3px solid var(--teal);
-    }
-    .quote-ref { font-size:.55rem; letter-spacing:.25em; text-transform:uppercase; color:var(--teal); display:block; margin-bottom:5px; }
-    .quote-text { font-size:.68rem; color:var(--cream); font-style:italic; line-height:1.7; letter-spacing:.03em; opacity:.8; }
-
-    footer { padding:12px 20px 20px; text-align:center; font-size:.5rem; color:var(--dim); letter-spacing:.15em; }
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100dvh;background:
+      radial-gradient(ellipse at 95% 0%,rgba(106,4,15,.44),transparent 37rem),
+      radial-gradient(ellipse at 0% 26%,rgba(55,6,23,.62),transparent 32rem),var(--bg);
+      color:var(--text);font-family:var(--body-font);font-size:14px;line-height:1.55;
+      -webkit-font-smoothing:antialiased}
+    button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    button:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+    button, .result-card{transition:background .18s,border-color .18s,transform .18s,box-shadow .18s}
+    .app-shell{width:min(100%,620px);margin:0 auto;padding:28px 24px 20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:32px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand-mark{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;
+      border-radius:14px;background:linear-gradient(145deg,var(--yellow),var(--orange));color:var(--navy);
+      box-shadow:0 6px 22px #e85d0426}
+    .brand-mark svg{width:25px;height:25px}
+    .brand-kicker{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+    .logo-text{font-family:var(--display-font);font-size:clamp(18px,4vw,25px);font-weight:700;letter-spacing:-.045em;line-height:1.14}
+    .info-btn{display:flex;align-items:center;gap:7px;flex-shrink:0;padding:10px 12px;border:1px solid var(--border);border-radius:12px;
+      color:var(--dim);background:#ffffff05;font-size:12px;font-weight:700}
+    .info-btn:hover{border-color:var(--gold);color:var(--yellow)}
+    .info-btn svg{width:17px;height:17px}
+    .clock-section{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);
+      padding:26px 24px 25px;background:linear-gradient(145deg,rgba(55,6,23,.82),rgba(16,19,38,.94) 75%);text-align:center}
+    .clock-section::before{content:'';position:absolute;top:0;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,var(--orange),transparent)}
+    .clock-kicker{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--dim);font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .live-dot{height:7px;width:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px #faa30777}
+    .current-time{font-family:var(--display-font);font-size:clamp(66px,17vw,108px);font-weight:700;line-height:1.06;
+      letter-spacing:-.075em;font-variant-numeric:tabular-nums;margin:8px 0;color:var(--text)}
+    .current-date{color:var(--dim);font-size:13px;font-weight:600}
+    .section-label{font-size:11px;color:var(--dim);font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin:24px 0 10px}
+    .dir-toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .dir-btn{min-width:0;min-height:80px;background:var(--surface);border:1px solid var(--border);border-radius:16px;text-align:left;
+      padding:13px 14px;color:var(--dim);font-size:13px;font-weight:700;line-height:1.5}
+    .dir-btn small{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-bottom:4px}
+    .dir-btn strong{display:block;font-size:13px;font-weight:800}
+    .dir-btn.active-a{background:linear-gradient(135deg,#faa30720,#faa30709);border-color:var(--gold);color:var(--yellow)}
+    .dir-btn.active-b{background:linear-gradient(135deg,#dc2f0229,#dc2f0209);border-color:var(--orange);color:var(--accent-b)}
+    .dir-btn:hover:not(.active-a):not(.active-b){background:var(--surface-raised);border-color:var(--orange)}
+    .btn-container{margin:14px 0 22px}
+    .btn-main{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;border-radius:16px;min-height:64px;
+      padding:17px 20px;font-family:var(--display-font);font-weight:700;font-size:21px;letter-spacing:-.035em}
+    .btn-main.dir-a{background:linear-gradient(115deg,var(--yellow),var(--amber));color:var(--navy);box-shadow:0 8px 28px #f48c0623}
+    .btn-main.dir-b{background:linear-gradient(115deg,var(--crimson),var(--vermilion));color:white;box-shadow:0 8px 28px #d000002d}
+    .btn-main:hover{transform:translateY(-2px);filter:brightness(1.07)}
+    .btn-main:active{transform:translateY(1px)}
+    .btn-main svg{width:23px;height:23px;flex-shrink:0}
+    .result-container{display:none;margin-bottom:22px}
+    .result-container.visible{display:block;animation:slideUp .25s ease-out}
+    @keyframes slideUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+    .weekend-warning{display:none;border:1px solid #e85d0460;border-left:3px solid var(--orange);
+      background:#6a040f36;color:#ffc5a2;border-radius:13px;padding:13px 15px;font-size:12px;line-height:1.65;margin-bottom:12px}
+    .weekend-warning.visible{display:block}
+    .result-card{--route-accent:var(--yellow);border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:22px;overflow:hidden}
+    .result-card.dir-b{--route-accent:var(--accent-b);border-color:#e85d0440}
+    .result-label,.next-up-label{color:var(--dim);font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+    .result-label{display:flex;align-items:center;gap:8px}
+    .result-label::before{content:'';width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:var(--route-accent)}
+    .next-train-time{font-family:var(--display-font);font-size:clamp(62px,15vw,86px);font-weight:700;line-height:1.1;letter-spacing:-.07em;
+      font-variant-numeric:tabular-nums;color:var(--route-accent);margin:7px 0}
+    .wait-line{color:var(--dim);font-size:13px;line-height:1.8}
+    .wait-line span{color:var(--text);font-weight:800}
+    .destination-badge{display:inline-flex;align-items:center;margin-top:13px;padding:6px 11px;border:1px solid currentColor;border-radius:8px;font-size:11px;font-weight:800;letter-spacing:.055em}
+    .dest-batajnica,.dest-b{color:var(--yellow)}
+    .dest-resnik,.dest-r{color:#ff9d6a}
+    .dest-ovca,.dest-o{color:#ff9470}
+    .dest-batajnica{background:#faa30712}.dest-resnik,.dest-ovca{background:#e85d0412}
+    .route-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--dim);font-size:12px}
+    .route-line .sta{color:var(--text);font-weight:700}
+    .divider{border:0;border-top:1px solid var(--border);margin:21px 0 17px}
+    .next-up-label{margin-bottom:9px}
+    .train-row{display:grid;grid-template-columns:minmax(62px,.85fr) minmax(0,1.35fr) auto;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff0d}
+    .train-row:last-child{border:0;padding-bottom:0}
+    .train-time-sm{font-family:var(--display-font);font-size:25px;font-weight:700;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--text)}
+    .train-dest-sm{font-size:12px;font-weight:700;overflow-wrap:anywhere}
+    .train-wait-sm{font-size:11px;font-weight:600;color:var(--dim);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .no-trains{text-align:center;padding:24px 6px;color:var(--dim);line-height:1.85;font-size:13px;font-weight:700}
+    .no-trains .emoji{font-size:32px;display:block;margin-bottom:10px}
+    .quote-inner{padding:20px;border-radius:17px;border:1px solid var(--border);border-left:3px solid var(--orange);background:var(--surface)}
+    .quote-heading{color:var(--dim);font-size:10px;letter-spacing:.13em;font-weight:800;text-transform:uppercase;margin-bottom:8px}
+    .quote-text{display:block;font-size:14px;line-height:1.7;font-weight:500;color:var(--text)}
+    .quote-ref{display:block;color:var(--gold);font-size:11px;font-weight:800;margin-top:9px}
+    footer{text-align:center;color:var(--dim);font-size:10px;font-weight:600;line-height:1.8;padding:23px 4px 8px}
+    .modal-overlay{display:none;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;padding:20px;
+      background:#03071edb;backdrop-filter:blur(10px);overflow:auto}
+    .modal-overlay.open{display:flex}
+    .modal{width:100%;max-width:460px;max-height:calc(100dvh - 40px);overflow:auto;background:var(--surface);
+      border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:0 20px 70px #0007;animation:slideUp .2s ease-out}
+    .modal-title{font-family:var(--display-font);font-size:26px;font-weight:700;letter-spacing:-.04em;color:var(--yellow);margin-bottom:15px}
+    .modal-body{font-size:13px;line-height:1.75;color:var(--dim)}
+    .modal-body p{margin:0 0 12px}
+    .modal-body .warn{color:#ff9470}.modal-body .acc{color:var(--text);font-weight:700}.modal-body .muted{font-size:11px}
+    .modal-close{width:100%;border:1px solid var(--border);border-radius:12px;background:var(--wine);color:var(--text);padding:12px;font-size:12px;font-weight:800;margin-top:8px}
+    .modal-close:hover{border-color:var(--orange)}
+    .logo-sub{margin-top:10px;font-size:11px;color:var(--dim);font-weight:600;text-align:center}
+    .blink{display:none}
+    @media(max-width:380px){.app-shell{padding:20px 14px}.brand{gap:8px}.brand-mark{width:36px;height:36px;flex-basis:36px}.brand-mark svg{width:22px;height:22px}.info-btn{padding:9px}.info-btn span{display:none}.result-card{padding:16px}.dir-btn{padding:10px}.train-row{gap:6px}.train-time-sm{font-size:22px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
 
 <!-- MODAL -->
 <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
-  <div class="modal">
-    <div class="modal-title">O APLIKACIJI</div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-title" id="modalTitle">O aplikaciji</div>
     <div class="modal-body">
       <p>Ova aplikacija nastala je iz <span class="warn">čistog gneva prema SrbijaVozu</span>.</p>
       <p>Namenjena je <span class="acc">isključivo putnicima koji polaze sa stanice Krnjača Most</span> u smeru Vukov Spomenik, i obratno.</p>
@@ -244,39 +139,47 @@
   </div>
 </div>
 
+<main class="app-shell">
 <header>
-  <button class="info-btn" onclick="document.getElementById('modalOverlay').classList.add('open')">? INFO</button>
-  <div class="logo-text">GAVRILO<br>MRZI SRBIJAVOZ</div>
-  <div class="logo-sub" id="logoSub">Krnjača Most → Vukov Spomenik <span class="blink">|</span></div>
+  <div class="brand">
+    <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 11h14M9 21l2-3m4 3-2-3M12 3v8M9 15h.01M15 15h.01"/></svg></div>
+    <div><div class="brand-kicker">BG:VOZ / 2026–27</div><div class="logo-text">Gavrilo mrzi Srbijavoz</div></div>
+  </div>
+  <button class="info-btn" aria-label="Informacije o aplikaciji" onclick="document.getElementById('modalOverlay').classList.add('open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>Info</span></button>
 </header>
 
 <div class="clock-section">
+  <div class="clock-kicker"><span class="live-dot"></span> Trenutno vreme</div>
   <div class="current-time" id="clock">--:--</div>
   <div class="current-date" id="dateDisplay">---</div>
 </div>
+<div class="section-label">Izaberi smer</div>
 
-<div class="dir-toggle">
-  <button class="dir-btn active-a" id="btnDirA" onclick="setDir('A')">↗ Krnjača Most<br>→ Vukov Spom.</button>
-  <button class="dir-btn"          id="btnDirB" onclick="setDir('B')">↙ Vukov Spom.<br>→ Krnjača Most</button>
+<div class="dir-toggle" role="group" aria-label="Smer putovanja">
+  <button class="dir-btn active-a" id="btnDirA" aria-pressed="true" onclick="setDir('A')"><small>Polazak</small><strong>Krnjača most</strong>→ Vukov spomenik</button>
+  <button class="dir-btn" id="btnDirB" aria-pressed="false" onclick="setDir('B')"><small>Polazak</small><strong>Vukov spomenik</strong>→ Krnjača most</button>
 </div>
+<div class="logo-sub" id="logoSub">Krnjača Most → Vukov Spomenik</div>
 
 <div class="btn-container">
-  <button class="btn-main dir-a" id="mainBtn" onclick="checkNextTrain()">KADA ĆE VOZ?</button>
+  <button class="btn-main dir-a" id="mainBtn" onclick="checkNextTrain()"><span>Kada će voz?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
 </div>
 
-<div class="result-container" id="resultContainer">
+<div class="result-container" id="resultContainer" aria-live="polite">
   <div class="weekend-warning" id="weekendWarning"></div>
   <div class="result-card" id="resultCard"></div>
 </div>
 
 <div class="quote-strip">
   <div class="quote-inner">
-    <span class="quote-ref" id="quoteRef">CITAT DANA</span>
+    <div class="quote-heading">Citat dana</div>
     <span class="quote-text" id="quoteText">···</span>
+    <span class="quote-ref" id="quoteRef"></span>
   </div>
 </div>
 
 <footer>RED VOŽNJE 2026/2027 &nbsp;·&nbsp; VAŽI OD 13.12.2026. DO 11.12.2027.</footer>
+</main>
 
 <script>
 // ══════════════════════════════════════════════════════════
@@ -513,6 +416,8 @@ function setDir(dir) {
   btnA.className = 'dir-btn' + (dir==='A' ? ' active-a' : '');
   btnB.className = 'dir-btn' + (dir==='B' ? ' active-b' : '');
   btn.className  = 'btn-main ' + (dir==='A' ? 'dir-a' : 'dir-b');
+  btnA.setAttribute('aria-pressed',String(dir==='A'));
+  btnB.setAttribute('aria-pressed',String(dir==='B'));
   document.getElementById('logoSub').innerHTML = dir==='A'
     ? 'Krnjača Most → Vukov Spomenik <span class="blink">|</span>'
     : 'Vukov Spom. → Krnjača Most <span class="blink">|</span>';
