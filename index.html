@@ -235,10 +235,10 @@
     <div class="modal-body">
       <p>Ova aplikacija nastala je iz <span class="warn">čistog gneva prema SrbijaVozu</span>.</p>
       <p>Namenjena je <span class="acc">isključivo putnicima koji polaze sa stanice Krnjača Most</span> u smeru Vukov Spomenik, i obratno.</p>
-      <p>Aplikacija uzima u obzir da <span class="acc">vikendom i praznicima važi drugačiji red vožnje</span> — određeni polasci ka Batajnici tada ne saobraćaju (zelena polja u zvaničnoj tabeli).</p>
-      <p>Vozovi ka Resniku i Lazarevcu saobraćaju <span class="acc">svaki dan</span> bez izuzetaka.</p>
+      <p>Aplikacija uzima u obzir da <span class="acc">vikendom i praznicima važi drugačiji red vožnje</span> — određeni polasci na obe linije tada ne saobraćaju (ružičasta polja u zvaničnoj tabeli).</p>
+      <p>Prikazana vremena dolaska i krajnje stanice preuzeti su iz zvaničnog reda vožnje.</p>
       <p class="warn">⚠ Gavrilo nije odgovoran ako voz ne dođe.<br>Za to su isključivo odgovorni idioti iz SrbijaVoz-a.</p>
-      <p class="muted">Red vožnje 2025/2026 · Važi od 18.02.2026. do 12.12.2026.</p>
+      <p class="muted">Red vožnje 2026/2027 · Važi od 13.12.2026. do 11.12.2027.</p>
     </div>
     <button class="modal-close" onclick="document.getElementById('modalOverlay').classList.remove('open')">ZATVORI ✕</button>
   </div>
@@ -276,7 +276,7 @@
   </div>
 </div>
 
-<footer>RED VOŽNJE 2025/2026 &nbsp;·&nbsp; VAŽI OD 18.02.2026. DO 12.12.2026.</footer>
+<footer>RED VOŽNJE 2026/2027 &nbsp;·&nbsp; VAŽI OD 13.12.2026. DO 11.12.2027.</footer>
 
 <script>
 // ══════════════════════════════════════════════════════════
@@ -285,46 +285,110 @@
 
 // DIR A: Krnjača Most → Vukov Spomenik
 const A_BATAJNICA = [
-  {time:"05:50",wOff:true }, {time:"06:20",wOff:false}, {time:"06:50",wOff:true },
-  {time:"07:20",wOff:false}, {time:"07:50",wOff:true }, {time:"08:20",wOff:false},
-  {time:"08:50",wOff:true }, {time:"09:20",wOff:false}, {time:"10:00",wOff:false},
-  {time:"11:00",wOff:false}, {time:"11:30",wOff:true }, {time:"12:20",wOff:false},
-  {time:"13:20",wOff:false}, {time:"14:00",wOff:false}, {time:"14:50",wOff:true },
-  {time:"15:20",wOff:false}, {time:"15:50",wOff:true }, {time:"16:30",wOff:false},
-  {time:"16:50",wOff:true }, {time:"17:20",wOff:false}, {time:"18:00",wOff:false},
-  {time:"18:50",wOff:true }, {time:"19:20",wOff:false}, {time:"19:50",wOff:false},
-  {time:"20:30",wOff:true }, {time:"21:20",wOff:false}, {time:"22:45",wOff:false},
+  {time:"05:51",arrival:"05:59",dest:"B",wOff:true},
+  {time:"06:51",arrival:"06:59",dest:"B",wOff:false},
+  {time:"07:19",arrival:"07:27",dest:"B",wOff:true},
+  {time:"08:00",arrival:"08:08",dest:"C",wOff:false},
+  {time:"08:34",arrival:"08:42",dest:"B",wOff:true},
+  {time:"08:49",arrival:"08:57",dest:"B",wOff:false},
+  {time:"10:01",arrival:"10:09",dest:"B",wOff:true},
+  {time:"10:30",arrival:"10:38",dest:"B",wOff:false},
+  {time:"11:05",arrival:"11:13",dest:"B",wOff:false},
+  {time:"11:30",arrival:"11:38",dest:"Z",wOff:false},
+  {time:"12:32",arrival:"12:40",dest:"B",wOff:true},
+  {time:"13:20",arrival:"13:28",dest:"B",wOff:false},
+  {time:"14:00",arrival:"14:08",dest:"B",wOff:false},
+  {time:"14:50",arrival:"14:58",dest:"B",wOff:false},
+  {time:"15:19",arrival:"15:27",dest:"B",wOff:true},
+  {time:"16:01",arrival:"16:09",dest:"B",wOff:false},
+  {time:"16:35",arrival:"16:43",dest:"B",wOff:true},
+  {time:"16:51",arrival:"16:59",dest:"B",wOff:false},
+  {time:"17:21",arrival:"17:29",dest:"B",wOff:false},
+  {time:"19:05",arrival:"19:13",dest:"B",wOff:false},
+  {time:"19:23",arrival:"19:30",dest:"Z",wOff:true},
+  {time:"19:50",arrival:"19:58",dest:"B",wOff:false},
+  {time:"20:34",arrival:"20:42",dest:"B",wOff:false},
+  {time:"21:34",arrival:"21:42",dest:"B",wOff:true},
+  {time:"22:01",arrival:"22:09",dest:"Z",wOff:false},
+  {time:"22:35",arrival:"22:43",dest:"Z",wOff:false},
 ];
 const A_RESNIK = [
-  "06:00","06:30","07:45","07:57","08:30","09:28",
-  "10:45","12:00","12:50","13:35","14:05","14:30",
-  "15:10","15:32","16:02","16:40","17:40","18:20",
-  "18:40","19:10","20:00","20:40","22:10","22:45"
+  {time:"05:34",arrival:"05:41",dest:"L",wOff:false},
+  {time:"06:03",arrival:"06:10",dest:"R",wOff:false},
+  {time:"07:44",arrival:"07:51",dest:"R",wOff:false},
+  {time:"07:51",arrival:"07:59",dest:"L",wOff:false},
+  {time:"08:29",arrival:"08:36",dest:"R",wOff:false},
+  {time:"09:19",arrival:"09:26",dest:"R",wOff:false},
+  {time:"11:11",arrival:"11:18",dest:"R",wOff:false},
+  {time:"12:03",arrival:"12:11",dest:"L",wOff:false},
+  {time:"12:49",arrival:"12:56",dest:"R",wOff:true},
+  {time:"14:09",arrival:"14:16",dest:"R",wOff:false},
+  {time:"14:31",arrival:"14:38",dest:"R",wOff:false},
+  {time:"15:31",arrival:"15:38",dest:"L",wOff:false},
+  {time:"16:21",arrival:"16:28",dest:"R",wOff:false},
+  {time:"16:45",arrival:"16:52",dest:"R",wOff:false},
+  {time:"17:39",arrival:"17:46",dest:"R",wOff:false},
+  {time:"18:14",arrival:"18:21",dest:"R",wOff:true},
+  {time:"18:38",arrival:"18:46",dest:"L",wOff:false},
+  {time:"19:14",arrival:"19:21",dest:"R",wOff:true},
+  {time:"20:07",arrival:"20:14",dest:"R",wOff:false},
+  {time:"20:29",arrival:"20:36",dest:"R",wOff:false},
+  {time:"22:29",arrival:"22:36",dest:"R",wOff:false},
 ];
 
 // DIR B: Vukov Spomenik → Krnjača Most (sve dest = Ovča)
 const B_BATAJNICA = [
-  {time:"06:31",wOff:false}, {time:"07:01",wOff:true }, {time:"07:41",wOff:false},
-  {time:"08:01",wOff:true }, {time:"08:31",wOff:false}, {time:"09:01",wOff:true },
-  {time:"09:37",wOff:false}, {time:"10:01",wOff:true }, {time:"10:41",wOff:false},
-  {time:"11:51",wOff:false}, {time:"12:31",wOff:false}, {time:"13:51",wOff:false},
-  {time:"14:31",wOff:false}, {time:"15:01",wOff:true }, {time:"15:41",wOff:false},
-  {time:"16:01",wOff:true }, {time:"16:31",wOff:false}, {time:"17:01",wOff:true },
-  {time:"17:41",wOff:false}, {time:"18:01",wOff:false}, {time:"19:01",wOff:false},
-  {time:"19:41",wOff:true }, {time:"20:31",wOff:false},
+  {time:"06:13",arrival:"06:20",dest:"O",wOff:false},
+  {time:"06:46",arrival:"06:53",dest:"O",wOff:true},
+  {time:"07:15",arrival:"07:24",dest:"O",wOff:false},
+  {time:"07:46",arrival:"07:53",dest:"O",wOff:true},
+  {time:"08:17",arrival:"08:25",dest:"O",wOff:false},
+  {time:"08:42",arrival:"08:49",dest:"O",wOff:true},
+  {time:"10:13",arrival:"10:21",dest:"O",wOff:false},
+  {time:"10:29",arrival:"10:37",dest:"O",wOff:true},
+  {time:"10:47",arrival:"10:55",dest:"O",wOff:false},
+  {time:"11:45",arrival:"11:52",dest:"O",wOff:false},
+  {time:"12:18",arrival:"12:25",dest:"O",wOff:false},
+  {time:"13:45",arrival:"13:52",dest:"O",wOff:false},
+  {time:"14:16",arrival:"14:23",dest:"O",wOff:false},
+  {time:"15:14",arrival:"15:21",dest:"O",wOff:true},
+  {time:"15:45",arrival:"15:52",dest:"O",wOff:false},
+  {time:"16:16",arrival:"16:23",dest:"O",wOff:true},
+  {time:"16:43",arrival:"16:50",dest:"O",wOff:false},
+  {time:"17:18",arrival:"17:25",dest:"O",wOff:true},
+  {time:"17:57",arrival:"18:05",dest:"O",wOff:false},
+  {time:"18:45",arrival:"18:52",dest:"O",wOff:false},
+  {time:"19:17",arrival:"19:25",dest:"O",wOff:false},
+  {time:"19:45",arrival:"19:52",dest:"O",wOff:true},
+  {time:"20:48",arrival:"20:55",dest:"O",wOff:false},
 ];
 const B_RESNIK = [
-  "06:01","06:51","07:18","08:21","09:06","09:51",
-  "12:01","12:46","13:11","13:41","14:21","14:41",
-  "15:21","15:51","16:51","17:21","17:51","18:16",
-  "18:51","19:46","21:21","22:01"
+  {time:"06:01",arrival:"06:07",dest:"O",wOff:false},
+  {time:"06:52",arrival:"07:00",dest:"O",wOff:false},
+  {time:"07:01",arrival:"07:07",dest:"O",wOff:false},
+  {time:"07:40",arrival:"07:45",dest:"O",wOff:false},
+  {time:"09:04",arrival:"09:10",dest:"O",wOff:false},
+  {time:"09:36",arrival:"09:42",dest:"O",wOff:false},
+  {time:"12:01",arrival:"12:07",dest:"O",wOff:false},
+  {time:"12:44",arrival:"12:51",dest:"O",wOff:false},
+  {time:"13:11",arrival:"13:17",dest:"O",wOff:false},
+  {time:"14:31",arrival:"14:37",dest:"O",wOff:true},
+  {time:"14:51",arrival:"14:57",dest:"O",wOff:false},
+  {time:"15:36",arrival:"15:42",dest:"O",wOff:false},
+  {time:"15:51",arrival:"15:57",dest:"O",wOff:false},
+  {time:"17:26",arrival:"17:32",dest:"O",wOff:true},
+  {time:"17:51",arrival:"17:57",dest:"O",wOff:false},
+  {time:"18:35",arrival:"18:41",dest:"O",wOff:false},
+  {time:"19:06",arrival:"19:12",dest:"O",wOff:false},
+  {time:"19:31",arrival:"19:37",dest:"O",wOff:false},
+  {time:"21:31",arrival:"21:37",dest:"O",wOff:false},
+  {time:"21:57",arrival:"22:03",dest:"O",wOff:true},
 ];
 
 const PUBLIC_HOLIDAYS = [
-  "2026-01-01","2026-01-02","2026-01-07",
-  "2026-02-15","2026-02-16","2026-02-17",
-  "2026-04-10","2026-04-12","2026-04-13",
-  "2026-05-01","2026-05-02","2026-11-11"
+  "2027-01-01","2027-01-02","2027-01-07",
+  "2027-02-15","2027-02-16","2027-04-30",
+  "2027-05-01","2027-05-02","2027-05-03","2027-05-04","2027-11-11"
 ];
 
 // ══════════════════════════════════════════════════════════
@@ -403,15 +467,15 @@ const QUOTES = [
 ];
 
 const WEEKEND_MSGS = [
-  "🛋️ Vikend je — ne žuri ni Gavrilo. Deo vozova ka Batajnici ima slobodan dan.",
-  "😴 Subota/Nedelja. SrbijaVoz odmara. Deo polazaka ka Batajnici otišao kući.",
-  "☕ Vikend red vožnje. Manje Batajnica vozova, ista količina strpljenja.",
-  "🥱 Vikend. Gavrilo razume. SrbijaVoz manje vozi ka Batajnici — ostali idu.",
-  "🎉 Vikend! Deo Batajnica vozova se slaže sa Gavrilom i ne dolazi.",
+  "🛋️ Vikend je — ne žuri ni Gavrilo. Deo vozova na obe linije ima slobodan dan.",
+  "😴 Subota/Nedelja. SrbijaVoz odmara. Deo polazaka otišao kući.",
+  "☕ Vikend red vožnje. Manje vozova, ista količina strpljenja.",
+  "🥱 Vikend. Gavrilo razume. SrbijaVoz manje vozi — ostali idu.",
+  "🎉 Vikend! Deo vozova se slaže sa Gavrilom i ne dolazi.",
 ];
 const HOLIDAY_MSGS = [
-  "🎊 Državni praznik. SrbijaVoz slavi tako što ne vozi neke polaske ka Batajnici.",
-  "🕯️ Praznik je. Deo Batajnica vozova ima slobodan dan — Resnik vozi normalno.",
+  "🎊 Državni praznik. SrbijaVoz slavi tako što ne vozi neke polaske na obe linije.",
+  "🕯️ Praznik je. Deo vozova ima slobodan dan.",
   "🏳️ Državni praznik. Gavrilo ti želi lepo slavlje i strpljenje na peronu.",
 ];
 
@@ -498,13 +562,10 @@ function checkNextTrain() {
   const batData = isB ? B_BATAJNICA : A_BATAJNICA;
   const resData = isB ? B_RESNIK    : A_RESNIK;
 
-  let allTrains=[];
-  batData.forEach(t=>{
-    if (restricted&&t.wOff) return;
-    allTrains.push({time:t.time, dest: isB?'O':'B', mins:t2m(t.time)});
-  });
-  resData.forEach(t=>allTrains.push({time:t, dest: isB?'O':'R', mins:t2m(t)}));
-  allTrains.sort((a,b)=>a.mins-b.mins);
+  const allTrains = [...batData, ...resData]
+    .filter(t => !restricted || !t.wOff)
+    .map(t => ({...t, mins:t2m(t.time)}))
+    .sort((a,b) => a.mins-b.mins);
 
   // Only from NOW onwards
   const upcoming=allTrains.filter(t=>t.mins>=currentMins);
@@ -526,36 +587,32 @@ function checkNextTrain() {
 
   const next=upcoming[0];
   const waitMins=next.mins-currentMins;
-  const vukovTime=m2t(next.mins+9);
+  const vukovTime=next.arrival;
   const nextFew=upcoming.slice(1);  // sve naredne
 
   // Destination labels
+  function destRowLabel(d) {
+    return ({B:'Batajnica', R:'Resnik', L:'Lazarevac', C:'Beograd Centar', Z:'Zemun', O:'Ovča'})[d] || 'Ovča';
+  }
   function destLabel(d) {
-    if (d==='B') return 'BATAJNICA';
-    if (d==='R') return 'RESNIK / LAZAREVAC';
-    return 'OVČA';
+    return destRowLabel(d).toUpperCase();
   }
   function destBadgeClass(d) {
-    if (d==='B') return 'dest-batajnica';
-    if (d==='R') return 'dest-resnik';
+    if (['B','Z','C'].includes(d)) return 'dest-batajnica';
+    if (['R','L'].includes(d)) return 'dest-resnik';
     return 'dest-ovca';
   }
   function destRowClass(d) {
-    if (d==='B') return 'dest-b';
-    if (d==='R') return 'dest-r';
+    if (['B','Z','C'].includes(d)) return 'dest-b';
+    if (['R','L'].includes(d)) return 'dest-r';
     return 'dest-o';
-  }
-  function destRowLabel(d) {
-    if (d==='B') return 'Batajnica';
-    if (d==='R') return 'Resnik';
-    return 'Ovča';
   }
 
   const routeLine = isB
     ? `<span class="sta">Vukov Spom.</span> → Pančevački Most → Krnjača Most`
     : `<span class="sta">Krnjača Most</span> → Pančevački Most → Vukov Spom.`;
 
-  const arrivalLabel = isB ? 'Krnjača ~' : 'Vukov ~';
+  const arrivalLabel = isB ? 'Krnjača: ' : 'Vukov: ';
 
   let nextFewHTML='';
   nextFew.forEach(t=>{
@@ -564,7 +621,7 @@ function checkNextTrain() {
       <div class="train-row">
         <div class="train-time-sm">${t.time}</div>
         <div class="train-dest-sm ${destRowClass(t.dest)}">→ ${destRowLabel(t.dest)}</div>
-        <div class="train-wait-sm">${formatWait(w)}</div>
+        <div class="train-wait-sm">${formatWait(w)}<br>${isB?"Krnjača":"Vukov"}: ${t.arrival}</div>
       </div>`;
   });
 
