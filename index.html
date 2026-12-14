@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fbfaf6">
-<meta name="description" content="Red vožnje BG:voza između Krnjače mosta i Vukovog spomenika.">
-<title>Gavrilo mrzi Srbijavoz</title>
+<meta name="description" content="Sledeći polazak i red vožnje BG:voza u oba smera između stanica Krnjača most i Vukov spomenik.">
+<title>BG:voz – Red vožnje | Krnjača most – Vukov spomenik</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style>
 @font-face{
@@ -25,7 +25,8 @@
   font-style:italic;
   font-display:swap;
 }
-:root{--paper:#fbfaf6;--ink:#1c1d20;--sub:#5a5c60;--blue:#173d77;--rule:#aaa9a3}
+:root{color-scheme:light;--paper:#fbfaf6;--ink:#1c1d20;--sub:#5a5c60;--blue:#173d77;--rule:#aaa9a3}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#16191e;--ink:#f1efe9;--sub:#b0b6bf;--blue:#a5c7ff;--rule:#515963}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.45 "Computer Modern","Times New Roman",serif;font-variant-numeric:tabular-nums}
 .shell{width:min(760px,90%);margin:auto}
@@ -37,10 +38,12 @@ header,.identity,.tools,.board-head,.board-tabs,.board-actions,.modal-head,foote
 header,.board-head,.board-actions,.modal-head,footer{justify-content:space-between}
 header{border-bottom:1px solid var(--ink);padding:16px 0 9px}
 .identity{font-size:22px;gap:10px}
-.tools{gap:14px;font-size:17px}
+.tools{font-size:17px}
+.header-time{display:flex;align-items:center;gap:12px;margin-right:12px}
 #dateDisplay{color:var(--sub)}
 .icon-btn{display:grid;place-items:center;width:44px;justify-content:end}
-#infoBtn{margin-left:-9px}
+.tools .icon-btn{justify-content:center}
+:root:not([data-theme="dark"]) .sun,[data-theme="dark"] .moon{display:none}
 .icon-btn:hover{color:var(--blue)}
 
 /* Relacija i prvi sledeći voz */
@@ -86,6 +89,7 @@ footer{margin:30px 0 20px;border-top:1px solid var(--rule);padding-top:12px;gap:
 footer span:last-child{font-style:italic}
 dialog{border:1px solid var(--ink);max-width:min(460px,92%);padding:24px;color:var(--ink);background:var(--paper);max-height:85dvh;overflow:auto}
 dialog::backdrop{background:#191a2066}
+[data-theme="dark"] dialog::backdrop{background:#0009}
 .modal-head h2{margin:0;font-size:25px}
 dialog p{font-size:17px}
 dialog p:last-child{margin-bottom:0}
@@ -94,7 +98,8 @@ dialog p:last-child{margin-bottom:0}
   header{padding:6px 0}
   .identity{font-size:18px;gap:6px}
   .identity svg{width:44px}
-  .tools{font-size:15px;gap:10px}
+  .tools{font-size:15px}
+  .header-time{gap:8px;margin-right:4px}
   .journey{padding-top:27px}
   .hero{padding:21px 0 32px;scroll-margin-top:120px}
   .hero-label{font-size:12px}
@@ -116,10 +121,14 @@ dialog p:last-child{margin-bottom:0}
   th:last-child,.arrival{width:22%}
   th,td{padding-block:7px}
 }
+@media(max-width:380px){
+  .header-time{flex-direction:column-reverse;align-items:flex-end;gap:0;line-height:1.25}
+  .header-time [aria-hidden]{display:none}
+  #dateDisplay{font-size:13px}
+}
 @media(max-width:360px){
   h1{font-size:5.1vw}
   .identity svg{width:34px}
-  .tools{gap:6px;font-size:14px}
   .board-head h2{font-size:18px}
   .board-tabs{gap:10px;font-size:15px}
   .detail,.board-actions{font-size:15px}
@@ -127,6 +136,25 @@ dialog p:last-child{margin-bottom:0}
 }
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 </style>
+<script>
+// Primenjujemo temu pre prvog prikaza stranice.
+const themeKey='bgvoz.tema';
+const systemTheme=window.matchMedia('(prefers-color-scheme: dark)');
+let selectedTheme;
+try{selectedTheme=localStorage.getItem(themeKey)}catch{}
+function applyTheme(){
+  const dark=selectedTheme==='dark'||(selectedTheme!=='light'&&systemTheme.matches);
+  const root=document.documentElement;
+  root.dataset.theme=dark?'dark':'light';
+  document.querySelector('meta[name="theme-color"]').content=getComputedStyle(root).getPropertyValue('--paper').trim();
+  const button=document.getElementById('themeBtn');
+  if(button){
+    button.title=dark?'Uključi svetlu temu':'Uključi tamnu temu';
+    button.setAttribute('aria-label',button.title);
+  }
+}
+applyTheme();
+</script>
 </head>
 <body>
 <div class="shell">
@@ -140,7 +168,11 @@ dialog p:last-child{margin-bottom:0}
     <strong>BG:voz</strong>
   </div>
   <div class="tools">
-    <span id="dateDisplay"></span><span aria-hidden="true">·</span><span id="clock">--:--</span>
+    <div class="header-time"><span id="dateDisplay"></span><span aria-hidden="true">·</span><span id="clock">--:--</span></div>
+    <button class="icon-btn" id="themeBtn" aria-label="Promeni temu">
+      <svg class="moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 14A9.3 9.3 0 0 1 10 3.1 9.1 9.1 0 1 0 20.9 14Z"/></svg>
+      <svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+    </button>
     <button class="icon-btn" id="infoBtn" aria-label="O aplikaciji">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 11h2v6m-2 0h4"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg>
     </button>
@@ -185,12 +217,10 @@ dialog p:last-child{margin-bottom:0}
 </div>
 <dialog id="infoDialog" aria-labelledby="modalTitle">
 <div class="modal-head"><h2 id="modalTitle">O aplikaciji</h2><button class="icon-btn" id="closeInfo" aria-label="Zatvori"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-<p><strong>Gavrilo mrzi Srbijavoz.</strong></p>
-<p>Ova aplikacija nastala je iz <strong>čistog gneva prema Srbijavozu.</strong></p>
-<p>Namenjena je putnicima na relaciji Krnjača most – Vukov spomenik u oba smera.</p>
-<p>Vikendom i državnim praznicima automatski se primenjuje odgovarajući red vožnje za obe linije. Vremena i destinacije preuzeti su iz zvaničnog reda vožnje.</p>
-<p><strong>Gavrilo nije odgovoran ako voz ne dođe.</strong> Prikazana vremena su planirana, a ne podaci o stvarnom kretanju voza.</p>
-<p>Red vožnje 2026/2027 · Važi od 13.12.2026. do 11.12.2027.</p>
+<p>Nezvanični red vožnje BG:voza između stanica Krnjača most i Vukov spomenik, u oba smera.</p>
+<p>Vremena polazaka i dolazaka su planirana. Aplikacija ne prikazuje kašnjenja uživo.</p>
+<p>Vikendom i državnim praznicima automatski se prikazuju samo vozovi predviđeni za taj dan.</p>
+<p>Red vožnje važi od 13.12.2026. do 11.12.2027.</p>
 </dialog>
 <script>
 
@@ -401,6 +431,13 @@ function render(now=new Date()){
   $('moreBtn').setAttribute('aria-expanded',String(showAll));
 }
 
+applyTheme();
+systemTheme.addEventListener('change',applyTheme);
+$('themeBtn').addEventListener('click',()=>{
+  selectedTheme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  applyTheme();
+  try{localStorage.setItem(themeKey,selectedTheme)}catch{}
+});
 $('swapBtn').addEventListener('click',()=>setDir(currentDir==='A'?'B':'A'));
 $('upcomingBtn').addEventListener('click',()=>setBoardMode('upcoming'));
 $('pastBtn').addEventListener('click',()=>setBoardMode('past'));
