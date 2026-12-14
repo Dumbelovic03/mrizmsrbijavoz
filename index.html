@@ -3,155 +3,205 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2f3f7">
+<meta name="theme-color" content="#f2e5bc">
 <meta name="description" content="Sledeći polazak i red vožnje BG:voza u oba smera između stanica Krnjača most i Vukov spomenik.">
 <title>BG:voz – Red vožnje | Krnjača most – Vukov spomenik</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style>
+/* JetBrains Mono (SIL OFL 1.1), preko Fontsource */
+@font-face{
+  font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;
+  src:url("https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.3.1/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+}
+@font-face{
+  font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;
+  src:url("https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.3.1/files/jetbrains-mono-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range:U+0100-024F;
+}
+/* Gruvbox Light / Dark */
 :root{
   color-scheme:light;
-  --paper:#f2f3f7;--surface:#fff;--ink:#13151a;--sub:#626771;--line:#e3e5eb;
-  --blue:#0065d8;--tint:#e8f2ff;--track:#eeeef2;--thumb:#fff;
-  --shadow:0 1px 3px #17213e08,0 5px 25px #17213e05;
-  --sky:#acd8ff;--mist:#e4f3ff;--horizon:#fff0d0;--halo:#fff6d6;--hero-ink:#092744;
-  --far:#b0cde2;--town:#86a9c8;--coast:#658ba1;--lit:#c9deef;--bridge:#486384;
-  --water:#b1dbef;--deep:#5a99ca;--wire:#59718c;
+  --paper:#f2e5bc;--panel:#fbf1d3;--bar:#ebdbb2;--ink:#282828;--sub:#655743;--line:#d8c9a5;
+  --gold:#885408;--green:#506300;--aqua:#196259;--orange:#a13f0a;--focus:#b57614;--selected:#e8e6b8;
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --paper:#090a0d;--surface:#1c1d21;--ink:#f8f9fb;--sub:#abaeb8;--line:#34353c;
-  --blue:#71b5ff;--tint:#163452;--track:#101114;--thumb:#393a40;--shadow:none;
-  --sky:#111e41;--mist:#29477e;--horizon:#cc91a1;--halo:#647cc4;--hero-ink:#fff;
-  --far:#495781;--town:#283c68;--coast:#192945;--lit:#ffd995;--bridge:#142443;
-  --water:#4d6292;--deep:#162d58;--wire:#1d3050;
+  --paper:#1d2021;--panel:#282828;--bar:#32302f;--ink:#ebdbb2;--sub:#bdae93;--line:#46433e;
+  --gold:#fabd2f;--green:#b8bb26;--aqua:#8ec07c;--orange:#fe8019;--focus:#d79921;--selected:#363a29;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,p{margin:0}
-button{font:inherit;color:inherit;border:none;padding:0;background:none;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent;transition:background-color .18s,transform .18s,opacity .18s}
-button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-button:active{transform:scale(.96)}
-svg{flex-shrink:0;vertical-align:middle}
-.shell{width:min(1060px,calc(100% - 64px));margin:auto;padding:env(safe-area-inset-top) 0 max(24px,env(safe-area-inset-bottom))}
-header,.identity,.tools,.header-time,.route,.board-head,.board-actions,.modal-head,footer,.detail{display:flex;align-items:center}
-header,.board-head,.board-actions,.modal-head,footer{justify-content:space-between}
-header{padding:30px 0 26px}
-.identity{gap:11px;font-size:29px;letter-spacing:-.055em}
-.mark{display:grid;place-items:center;width:43px;height:43px;background:#0878f7;border-radius:13px;color:white}
-.tools{gap:10px}
-.header-time{gap:10px;margin-right:10px;color:var(--sub);font-size:14px;font-weight:500}
-#clock{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
-.icon-btn,#swapBtn{display:grid;place-items:center;width:44px;border-radius:50%;flex-shrink:0}
-.tools .icon-btn{background:var(--surface);box-shadow:var(--shadow)}
-:root:not([data-theme="dark"]) .sun,[data-theme="dark"] .moon,
-:root:not([data-theme="dark"]) .night,[data-theme="dark"] .day{display:none}
-main{display:grid;grid-template-columns:1fr 1.08fr;align-items:start;gap:26px}
-.journey,.board{background:var(--surface);min-width:0;box-shadow:var(--shadow);border-radius:28px}
-.journey{overflow:hidden;position:sticky;top:20px;container-type:inline-size}
-
-/* Sledeći voz */
-.landscape{position:relative;isolation:isolate;background:var(--sky);color:var(--hero-ink)}
-[data-theme="dark"] .carriages{filter:brightness(.82)}
-.scene{width:100%;height:auto;display:block}
-.hero{position:absolute;inset:0;padding:6.3% 6.5% 0}
-.hero:focus{outline:none}
-.hero-label{font-size:14px;font-size:clamp(13px,3.65cqw,18px);font-weight:600;letter-spacing:-.02em;line-height:1.25}
-.next-time{display:block;font-size:64px;font-size:17.5cqw;font-weight:700;letter-spacing:-.043em;line-height:1.08;margin:.5cqw 0 1.3cqw -.6cqw;font-variant-numeric:tabular-nums}
-.detail{font-size:13px;font-size:clamp(12px,3.8cqw,18px);line-height:1.35;gap:1.7cqw;letter-spacing:-.02em}
-.countdown{font-weight:700}
+body{margin:0;-webkit-text-size-adjust:100%;background:var(--paper);color:var(--ink);font:15px/1.45 "JetBrains Mono","DejaVu Sans Mono",Consolas,monospace;font-variant-numeric:tabular-nums}
+h1,h2,p,pre{margin:0}
+button{color:inherit;font:inherit;background:none;border:0;padding:0;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .12s,background-color .12s}
+button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+button:active{opacity:.65}
+svg{flex-shrink:0;vertical-align:middle;width:20px;height:20px}
+.shell{width:min(880px,calc(100% - 64px));margin:0 auto;padding:0 0 max(24px,env(safe-area-inset-bottom))}
+header,.status,.identity,.tools,.clock-group,.route,.stations,.detail,.board-head,.board-tabs,.board-actions,footer,.modal-head{display:flex;align-items:center}
+header,.route,.board-head,.board-actions,footer,.modal-head{justify-content:space-between}
+header{background:#282828;color:#ebdbb2;padding:env(safe-area-inset-top) max(16px,calc(50% - 440px)) 0}
+.identity{gap:8px;padding:0 26px 0 14px;height:44px;font-size:18px;letter-spacing:-.055em;background:#fabd2f;color:#282828;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
+.identity svg{width:25px;height:25px}
+.status{gap:20px}
+.clock-group{gap:8px;font-weight:600;font-size:14px}
+.clock-group svg{color:#8ec07c;width:17px;height:17px}
+.clock-group+.clock-group svg{color:#fabd2f}
+.icon-btn{width:44px;flex-shrink:0;display:grid;place-items:center}
+#themeBtn{color:#fabd2f}
+#infoBtn{color:#83a598}
+:root:not([data-theme="dark"]) .sun,[data-theme="dark"] .moon{display:none}
+main{display:grid;gap:22px;margin-top:34px}
+.journey,.board{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.journey{border-color:var(--focus)}
+.route{padding:7px 16px 7px 28px;gap:10px;border-bottom:1px solid var(--line);background:var(--bar)}
+.stations{gap:16px;font-size:18px;font-weight:700;letter-spacing:-.045em;line-height:1.3}
+.stations svg{color:var(--orange);width:24px;height:24px}
+#swapBtn{color:var(--aqua);padding:0 12px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+#swapBtn svg{width:24px;height:24px}
+.hero{display:grid;grid-template-columns:1fr 46%;align-items:center;gap:16px;padding:28px;min-height:220px}
+#hero:focus{outline:none}
+.hero-label{color:var(--sub);font-size:15px;font-weight:600}
+.hero-label::before{content:"❯";color:var(--green);font-weight:800;margin-right:6px}
+.next-time{display:block;font-size:clamp(64px,10vw,92px);font-weight:700;letter-spacing:-.08em;line-height:1.1;color:var(--gold);margin:6px 0 12px -.055em}
+.detail{gap:12px;line-height:1.4;flex-wrap:wrap;row-gap:5px;letter-spacing:-.03em}
+.countdown{font-size:17px;font-weight:700;color:var(--green)}
 .destination{font-weight:500}
-.empty-hero{max-width:74%}
-.empty-hero h2{font-size:5.6cqw;letter-spacing:-.04em;line-height:1.13}
-.empty-hero p{font-size:3.6cqw;margin-top:2cqw}
-.route{gap:18px;padding:8px 6.5%}
-.stations{position:relative;flex:1;min-width:0;padding-left:26px}
-.stations::before{content:"";position:absolute;left:6px;top:25%;bottom:25%;width:2px;background:var(--line)}
-.station{display:flex;flex-direction:column;justify-content:center;position:relative;min-height:70px;padding:8px 0;gap:1px}
-.station+.station{border-top:1px solid var(--line)}
-.station::before{content:"";position:absolute;left:-26px;top:50%;transform:translateY(-50%);box-sizing:border-box;width:14px;height:14px;border-radius:50%;border:4px solid #0878f7;background:var(--surface)}
-.station+.station::before{border-color:var(--ink)}
-.station small{color:var(--sub);font-size:13px;font-weight:500}
-.station strong{letter-spacing:-.025em;font-weight:600;font-size:19px;line-height:1.25}
-#swapBtn{color:var(--blue);background:var(--tint);width:50px;height:50px}
-.warning{display:none;color:var(--sub);font-size:13px;line-height:1.3;padding:14px 0;margin:0 6.5%;border-top:1px solid var(--line)}
+.separator{color:var(--sub)}
+.empty-hero h2{font-size:22px;color:var(--gold)}
+.empty-hero p{margin-top:12px;color:var(--sub)}
+.warning{display:none;border-top:1px dashed var(--line);color:var(--orange);padding:10px 28px;font-size:13px;font-weight:600}
 .warning.visible{display:block}
 
-/* Dnevni red vožnje */
-.board{padding:16px 26px 8px}
-.board-head h2,.modal-head h2{font-size:24px;font-weight:700;letter-spacing:-.045em}
-#refreshBtn,#closeInfo{color:var(--blue);margin-right:-10px}
-.board-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;isolation:isolate;background:var(--track);padding:3px;border-radius:13px;margin:12px 0 6px}
-.board-tabs::before{content:"";position:absolute;z-index:-1;inset:3px 50% 3px 3px;background:var(--thumb);border-radius:10px;box-shadow:0 1px 3px #0002,0 0 0 1px #00000005;transition:transform .24s cubic-bezier(.22,.8,.3,1)}
-.board-tabs:has(#pastBtn[aria-pressed="true"])::before{transform:translateX(100%)}
-@supports not selector(:has(*)){.board-tabs::before{display:none}.board-tab[aria-pressed="true"]{background:var(--thumb)}}
-.board-tab{min-height:40px;color:var(--sub);font-size:14px;font-weight:600;border-radius:10px}
-.board-tab[aria-pressed="true"]{color:var(--ink)}
+/* ASCII lokomotive iz programa sl */
+.art{container-type:inline-size;min-width:0;pointer-events:none;user-select:none}
+.art pre{font-family:inherit;font-weight:600;font-size:clamp(8px,1.28vw,11.5px);font-size:3.02cqw;line-height:1.05;letter-spacing:0;white-space:pre;font-variant-ligatures:none;color:var(--aqua)}
+.art .compact{display:none}
+.art .steam{color:var(--sub)}
+.art .engine{color:var(--orange)}
+.art .wheels{color:var(--gold)}
+.palette{display:flex;justify-content:center;gap:0;margin-top:18px}
+.palette span{width:18px;height:9px}
+.palette span:nth-child(1){background:#cc241d}
+.palette span:nth-child(2){background:#d65d0e}
+.palette span:nth-child(3){background:#d79921}
+.palette span:nth-child(4){background:#98971a}
+.palette span:nth-child(5){background:#689d6a}
+.palette span:nth-child(6){background:#458588}
+.palette span:nth-child(7){background:#b16286}
+.palette span:nth-child(8){background:#a89984}
+
+/* Tabela */
+.board-head{padding:0 14px 0 24px;background:var(--bar);border-bottom:1px solid var(--line)}
+.board-head h2{display:flex;align-items:center;gap:10px;font-size:16px;letter-spacing:-.035em}
+.board-head h2 svg{color:var(--gold)}
+.board-tabs{gap:6px}
+.board-tab{padding:0 13px;color:var(--sub);font-size:14px;font-weight:600;min-height:50px}
+.board-tab[aria-pressed="true"]{color:var(--aqua);box-shadow:inset 0 -3px var(--aqua)}
+#refreshBtn{color:var(--sub)}
 table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left}
-th,td{padding:12px 0;line-height:1.26}
-th{font-size:12px;color:var(--sub);font-weight:500;padding-block:13px 10px}
+th,td{line-height:1.35;padding:12px 8px}
+th{font-size:12px;font-weight:500;color:var(--sub);letter-spacing:.03em}
 td{border-top:1px solid var(--line)}
-th:first-child,.departure{width:32%}
-th:last-child,.arrival{width:21%;text-align:right}
-.departure,.arrival{font-variant-numeric:tabular-nums}
-.departure strong{font-size:22px;letter-spacing:-.035em;font-weight:650}
-.departure small{display:block;font-size:12px;margin-top:2px;color:var(--sub);font-weight:500}
-.train-destination{font-size:16px;font-weight:500;letter-spacing:-.02em}
-.arrival{font-size:15px;color:var(--sub)}
-.next-row .departure,.next-row small{color:var(--blue)}
-.next-row .train-destination{font-weight:600}
+th:first-child,.departure{width:43%;padding-left:32px}
+th:last-child,.arrival{width:20%;text-align:right;padding-right:28px;color:var(--sub)}
+.departure{position:relative}
+.departure strong{font-size:19px;letter-spacing:-.045em;display:inline-block;min-width:4.7em}
+.departure small{color:var(--sub);font-size:13px;letter-spacing:-.025em}
+.train-destination{font-weight:500;letter-spacing:-.03em}
+.arrival{font-size:14px}
+.next-row{background:var(--selected)}
+.next-row .departure,.next-row small{color:var(--green)}
+.next-row .departure::before{content:"❯";position:absolute;left:11px;top:50%;transform:translateY(-50%);font-weight:800}
+.next-row .train-destination{font-weight:700}
 .past-row{color:var(--sub)}
-.board-empty{text-align:center;color:var(--sub);padding:32px 0;font-size:15px}
-.board-actions{border-top:1px solid var(--line);color:var(--blue);font-weight:600;font-size:14px;padding:4px 0}
+.board-empty{text-align:center;color:var(--sub);padding:32px 0;font-size:14px}
+.board-actions{border-top:1px solid var(--line);padding:3px 24px;color:var(--aqua);font-size:14px;font-weight:600}
 #findBtn{margin-left:auto}
-#findBtn svg{margin-left:5px}
-footer{padding-top:22px;font-size:12px;color:var(--sub);gap:5px}
-dialog{width:min(420px,92%);border:none;border-radius:26px;padding:18px 24px 24px;background:var(--surface);color:var(--ink);max-height:85dvh;overflow:auto}
-dialog::backdrop{background:#080e1c66;backdrop-filter:blur(6px)}
-dialog p{font-size:15px;color:var(--sub);line-height:1.5;margin-top:14px}
-dialog p:first-of-type{color:var(--ink)}
-@media(hover:hover){button:hover{opacity:.74}}
-@media(max-height:700px){.journey{position:static}}
-@media(max-width:980px){
-  .shell{width:calc(100% - 40px)}
-  main{gap:18px}
-  .board{padding-inline:20px}
+#findBtn svg{margin-left:6px;width:17px}
+footer{color:var(--sub);font-size:12px;padding-top:20px;gap:6px}
+dialog{width:min(460px,92%);background:var(--panel);color:var(--ink);border:1px solid var(--focus);border-radius:5px;padding:0 22px 22px;max-height:85dvh;overflow:auto}
+dialog::backdrop{background:#12131199}
+.modal-head{background:var(--bar);margin:0 -22px 14px;padding:2px 8px 2px 22px}
+.modal-head h2{font-size:18px}
+dialog p{margin-top:14px;font-size:14px;line-height:1.6}
+dialog p:last-child{color:var(--sub);font-size:12px}
+@media(hover:hover){
+  button:hover{background:var(--line)}
+  header button:hover{background:#504945}
+  .board-actions button:hover{background:transparent;text-decoration:underline;text-underline-offset:4px}
+  .train-row:not(.next-row):hover{background:var(--bar)}
 }
-@media(max-width:760px){
-  .shell{width:min(520px,calc(100% - 32px))}
-  header{padding:16px 0}
-  .identity{font-size:24px;gap:8px}
-  .mark{width:36px;height:36px;border-radius:11px}
-  .mark svg{width:23px}
-  .tools{gap:7px}
-  .header-time{flex-direction:column-reverse;gap:0;align-items:flex-end;font-size:11px;margin-right:3px}
-  .header-time [aria-hidden]{display:none}
-  #clock{font-size:16px}
-  main{grid-template-columns:100%;gap:16px}
-  .journey{position:static}
-  .journey,.board{border-radius:24px}
-  .station{min-height:59px}
-  .station strong{font-size:17px}
-  .station small{font-size:12px}
-  .route{padding:6px 6%;gap:14px}
-  #swapBtn{width:46px;height:46px}
-  .board{padding:12px 18px 6px}
-  .board-head h2{font-size:22px}
-  .board-tabs{margin:6px 0 2px}
-  .departure strong{font-size:20px}
-  .train-destination{font-size:15px}
-  .arrival{font-size:14px}
-  td{padding:10px 0}
-  footer{flex-direction:column;padding-top:18px}
+@media(max-width:800px){
+  .shell{width:calc(100% - 36px)}
+  main{gap:16px;margin-top:22px}
+  .route{padding:4px 9px 4px 20px}
+  .hero{padding:24px 20px;min-height:0}
+  .separator{display:none}
+  .detail .destination{width:100%}
+  .stations{font-size:16px;gap:10px}
+  .detail{font-size:14px;gap:6px}
+  .countdown{font-size:16px}
+  footer{flex-direction:column;align-items:flex-start}
 }
-@media(max-width:359px){
+@media(max-width:660px){
   .shell{width:calc(100% - 24px)}
-  .identity{font-size:21px;gap:5px}
-  .mark{width:32px;height:32px}
-  .tools{gap:3px}
-  .board{padding-inline:14px}
-  .train-destination,.board-actions{font-size:13px}
-  .station strong{font-size:16px}
-  .detail{font-size:12px}
-  th,.departure small,footer{font-size:11px}
+  header{padding-inline:12px 4px}
+  .identity{font-size:16px;height:44px;gap:5px;padding:0 20px 0 8px}
+  .identity svg{width:20px}
+  .status{gap:12px}
+  .clock-group{font-size:12px;gap:4px}
+  .clock-group:first-child svg{display:none}
+  main{margin-top:16px;gap:14px}
+  .route{padding:4px 6px 4px 14px;gap:2px}
+  .stations{font-size:clamp(13px,3.75vw,16px);gap:6px;letter-spacing:-.065em}
+  .stations svg{width:18px}
+  #swapBtn{padding:0;justify-content:center;width:44px;flex-shrink:0}
+  #swapBtn span,.art .full{display:none}
+  .hero{padding:21px 14px 23px;grid-template-columns:1fr 39%;gap:4px}
+  .hero-label{font-size:13px}
+  .next-time{font-size:clamp(48px,14vw,72px);margin-block:5px 8px}
+  .detail{display:block;font-size:clamp(12px,3.2vw,15px)}
+  .destination,.countdown{display:block}
+  .destination{margin-top:4px}
+  .art .compact{display:block;font-size:10px;font-size:7.78cqw}
+  .palette{margin-top:12px}
+  .palette span{width:10px;height:6px}
+  .warning{padding:10px 14px;font-size:12px}
+  .board-head{padding:0 2px 0 14px}
+  .board-head h2{font-size:14px;gap:6px}
+  .board-head h2 svg{width:17px}
+  .board-tabs{gap:0}
+  .board-tab{min-height:46px;font-size:13px;padding:0 9px}
+  .board-actions{padding:1px 13px;font-size:13px}
+  th,td{padding:10px 3px}
+  th{font-size:11px;letter-spacing:-.03em}
+  th:first-child,.departure{width:35%;padding-left:20px}
+  th:last-child,.arrival{width:21%;padding-right:14px}
+  .departure strong{display:block;min-width:0;font-size:18px}
+  .departure small{display:block;font-size:11px;margin-top:2px;text-wrap:balance}
+  .next-row .departure::before{font-size:12px;left:5px}
+  .arrival{font-size:12px}
+  .train-destination{font-size:14px}
+  footer{font-size:11px;letter-spacing:-.035em;padding:16px 2px 0}
+}
+@media(max-width:380px){
+  .status{flex-direction:column-reverse;gap:0;line-height:1.3}
+  .clock-group+.clock-group{font-size:14px}
+  .clock-group:first-child{font-size:11px}
+  .board-head h2 svg,.clock-group svg{display:none}
+  .board-tab{padding:0 7px}
+  .hero{padding-inline:12px;grid-template-columns:1fr 36%}
+  .art .compact{font-size:7.6cqw}
+  .train-destination{font-size:12px}
+  .board-actions,.board-tab{font-size:12px}
+  .stations{font-size:clamp(12px,3.6vw,13px);gap:4px}
+  .stations svg{width:15px}
+  .route{padding-left:10px}
+  th:first-child,.departure{width:37%}
+  th:last-child,.arrival{padding-right:9px}
+  .departure small{font-size:10.5px;letter-spacing:-.04em}
+  .hero-label{font-size:12px;letter-spacing:-.04em}
+  .hero-label::before{margin-right:4px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
@@ -176,172 +226,112 @@ applyTheme();
 </script>
 </head>
 <body>
-<div class="shell">
+<!--
+Tabler Icons v3.31.0 · https://tabler.io/icons
+MIT License
+
+Copyright (c) 2020-2024 Paweł Kuna
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+ASCII art adapted from sl · https://github.com/mtoyoda/sl
+Copyright 1993,1998,2014 Toyoda Masashi (mtoyoda@acm.org)
+
+Everyone is permitted to do anything on this program including copying,
+modifying, and improving, unless you try to pretend that you wrote it.
+i.e., the above copyright notice has to appear in all copies.
+THE AUTHOR DISCLAIMS ANY RESPONSIBILITY WITH REGARD TO THIS SOFTWARE.
+-->
 <header>
-  <h1 class="identity">
-    <span class="mark">
-      <svg width="27" height="27" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
-        <path fill-rule="evenodd" d="M5 7Q5 2 14 2t9 5v11q0 4-4 4H9q-4 0-4-4zm3 1v5h12V8q0-1-1-1H9Q8 7 8 8zm3 9.5a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0zm9 0a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0zM11 4v1h6V4z"/>
-        <path stroke="currentColor" stroke-width="2.3" stroke-linecap="round" d="M10 21l-4 4m12-4 4 4"/>
-      </svg>
-    </span>BG:voz
-  </h1>
+  <h1 class="identity"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13c0 -3.87 -3.37 -7 -10 -7h-8" /><path d="M3 15h16a2 2 0 0 0 2 -2" /><path d="M3 6v5h17.5" /><path d="M3 11v4" /><path d="M8 11v-5" /><path d="M13 11v-4.5" /><path d="M3 19h18" /></svg>bg:voz</h1>
+  <div class="status">
+    <div class="clock-group"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" /><path d="M16 3v4" /><path d="M8 3v4" /><path d="M4 11h16" /><path d="M11 15h1" /><path d="M12 15v3" /></svg><span id="dateDisplay"></span></div>
+    <div class="clock-group"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M12 7v5l3 3" /></svg><span id="clock">--:--</span></div>
+  </div>
   <div class="tools">
-    <div class="header-time"><span id="dateDisplay"></span><span aria-hidden="true">·</span><span id="clock">--:--</span></div>
-    <button class="icon-btn" id="themeBtn" aria-label="Promeni temu">
-      <svg class="moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 14A9.3 9.3 0 0 1 10 3.1 9.1 9.1 0 1 0 20.9 14Z"/></svg>
-      <svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
-    </button>
-    <button class="icon-btn" id="infoBtn" aria-label="O aplikaciji">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 11h2v6m-2 0h4"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg>
-    </button>
+    <button class="icon-btn" id="themeBtn" aria-label="Promeni temu"><svg aria-hidden="true" class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" /></svg><svg aria-hidden="true" class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></svg></button>
+    <button class="icon-btn" id="infoBtn" title="O aplikaciji" aria-label="O aplikaciji"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M12 9h.01" /><path d="M11 12h1v4h1" /></svg></button>
   </div>
 </header>
+<div class="shell">
 <main>
   <section class="journey" aria-label="Smer i sledeći polazak">
-    <div class="landscape">
-      <svg class="scene" viewBox="0 -36 520 396" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <linearGradient id="sky" x2="0" y2="1">
-            <stop stop-color="var(--sky)"/><stop offset=".58" stop-color="var(--mist)"/><stop offset=".84" stop-color="var(--horizon)"/>
-          </linearGradient>
-          <radialGradient id="glow">
-            <stop stop-color="var(--halo)" stop-opacity=".8"/><stop offset="1" stop-color="var(--halo)" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="headlight">
-            <stop stop-color="#ffe7a8" stop-opacity=".85"/><stop offset="1" stop-color="#fff2ab" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="body" x2="0" y2="1">
-            <stop stop-color="#fff"/><stop offset=".28" stop-color="#d5e0eb"/><stop offset=".7" stop-color="#8299ae"/><stop offset="1" stop-color="#516785"/>
-          </linearGradient>
-          <linearGradient id="red" x2=".3" y2="1">
-            <stop stop-color="#ff615c"/><stop offset=".54" stop-color="#e63440"/><stop offset="1" stop-color="#a31d30"/>
-          </linearGradient>
-          <linearGradient id="glass" x2=".24" y2="1">
-            <stop stop-color="#101f35"/><stop offset=".58" stop-color="#344e67"/><stop offset=".6" stop-color="#243d56"/><stop offset="1" stop-color="#101f35"/>
-          </linearGradient>
-          <linearGradient id="river" x2=".2" y2="1">
-            <stop stop-color="var(--water)"/><stop offset="1" stop-color="var(--deep)"/>
-          </linearGradient>
-          <pattern id="windows" width="8" height="10" patternUnits="userSpaceOnUse">
-            <path fill="var(--lit)" d="M0 0h3v2H0zm4 5h2v2H4z"/>
-          </pattern>
-          <pattern id="ties" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="skewY(-8)">
-            <path stroke="#314760" stroke-width="5" d="M1 1l12 13"/>
-          </pattern>
-        </defs>
-        <path fill="url(#sky)" d="M0 -36h520v396H0z"/>
-        <circle cx="430" cy="83" r="138" fill="url(#glow)"/>
-        <g class="day">
-          <circle cx="430" cy="83" r="33" fill="#fffdeb"/>
-          <path fill="#fff" opacity=".62" d="M349 127q9-13 28-10 20-28 50-9 15-3 24 9 33-1 39 10zm-28 8h103l-82 4zM448 66q10-7 23-7 15-19 33-11 8-10 24-8v26z"/>
-          <path fill="none" stroke="#56749f" stroke-width="1.6" stroke-linecap="round" d="M337 85q6-2 10 3 2-6 9-7m-38 23q3-2 7 1 1-4 6-5m32-44q4 0 7 4 2-6 8-6"/>
-        </g>
-        <g class="night">
-          <path fill="#fff7d8" d="M435 53a31 31 0 1 0 25 40 28 28 0 0 1-25-40"/>
-          <path stroke="#fff9e0" stroke-width="2.5" stroke-linecap="round" d="M331 95h.2M389 32h.1M490 60h.2M421 158h.1M302 52h.1M476 132h.1M367 59h.2M378 148h.2M178 197h.1M257 -9h.1M299 10h.2M371 116h.1"/>
-          <path fill="#fffbf2" d="M324 36l1 5 5 1-5 1-1 5-1-5-5-1 5-1zm63 96 1 4 4 1-4 1-1 4-1-4-4-1 4-1zm96-41 1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
-        </g>
-        <!-- Obala i most -->
-        <path fill="var(--far)" d="M0 232Q24 240 39 252T95 259Q122 236 136 242T180 254Q224 230 263 244T358 236V300H0Z"/>
-        <path fill="var(--town)" opacity=".7" d="M0 270v-18h13v-7h10v13h22v-6h13v11h39v-10h18v-6h9v-9h11v16h9v-30h15v34h21v-17h12v-12h17v27h22v-18h7v-17h19v67H0Z"/>
-        <path fill="var(--town)" d="M143 280v-11h13v-24h14v20h11v-51l20-4v55h14v-21q5-21 3-37l16 4q-8 22-1 36v18h14v-33h20v-9h13v66H143Z"/>
-        <path fill="url(#windows)" opacity=".64" d="M183 216h16v46h-16zm-25 33h10v17h-10zm60-4 3-34 9 2-1 31 2 17h-13z"/>
-        <path fill="var(--coast)" d="M0 274q8-10 14-4t14 0q8-11 16 1l44-1q9-10 16-3 15-10 27 3 10-6 20 1 11-14 21-1 14-6 19-1 14-11 24-3l14-1q17-13 29 3h64v25H0Z"/>
-        <path fill="url(#river)" d="M0 286h520v74H0z"/>
-        <path stroke="var(--horizon)" opacity=".55" fill="none" stroke-width="2" d="M0 293h43m12 3h52m30-2h68M0 309h90m8-4h45m-99 18h73M3 330h53m90-22h35m6-7h44M11 299h18"/>
-        <g fill="var(--bridge)">
-          <path d="M0 273h266v5H0zm12 2h7v18h-7zm122 0h8v17h-8zm44 0h7v14h-7z"/>
-          <path d="M77 293l8-104 8 104h-5l-3-28-3 28z"/>
-          <path fill="none" stroke="var(--bridge)" d="M85 201L0 274m85-66-70 66m70-59-56 59m56-52-43 52m43-45-30 45m30-38-17 38m17-73 96 73m-96-66 80 66m-80-59 65 59m-65-52 50 52m-50-45 36 45m-36-38 23 38"/>
-        </g>
-        <!-- Pruga i kontaktna mreža -->
-        <path fill="#293b52" d="M0 359l520-68v69H0z"/>
-        <path fill="url(#ties)" d="M0 359l520-68v24L205 360H0z"/>
-        <path stroke="#9eb1c1" stroke-width="3" d="M0 359l520-68M92 360l428-57"/>
-        <path fill="#15263c" d="M90 360l430-53v53z"/>
-        <path fill="#526882" d="M160 360l360-48v11l-274 37z"/>
-        <path fill="none" stroke="var(--wire)" stroke-width="1.15" d="M520 181Q440 168 392 149M520 189l-128-22m15-11v13m62 4v7"/>
-        <path fill="var(--wire)" d="M495 155h5v89h-5zm-34 14 35 6v2l-35-6zm6 4 29 22v3l-29-23z"/>
-        <path fill="none" stroke="#26374f" stroke-width="3" stroke-linejoin="round" transform="translate(64 11)" d="M368 205l-43-24 37-19m-24-6 48 8m-18 27-24 13"/>
-        <!-- Elektromotorni voz -->
-        <g class="carriages">
-        <path fill="#132239" d="M266 291l254-20v17l-232 31z"/>
-        <path fill="url(#body)" d="M302 190l218 42v50l-220 24z"/>
-        <path fill="#4d5f73" d="M321 195l199 37v3l-199-35z"/>
-        <path fill="url(#glass)" d="M318 210l202 30v20l-202-2z"/>
-        <path fill="#c63344" d="M315 268l205-3v5l-205 10z"/>
-        <path fill="#334861" d="M322 297l198-20v5l-198 24z"/>
-        <g fill="#bcccd9">
-          <path d="M353 213h4v46h-4zm40 6h3v41h-3zm27 4h3v37h-3zm49 7h3v31h-3zm18 2h2v30h-2zm22 5h2v24h-2z"/>
-        </g>
-        <path fill="#21344b" d="M446 218l6 1v71l-6 1zm52 10 4 1v56l-4 1z"/>
-        <path fill="#a72739" d="M364 210l21 3v81l-21 2zm63 11 13 2v66l-13 1zm49 9 9 1v54l-9 1z"/>
-        <path fill="#172e48" d="M367 219l6 1v37h-6zm9 1 6 1v36h-6zm53 8 9 1v30h-9zm49 9 5 1v21h-5z"/>
-        <path stroke="#f7cb93" stroke-width="2" opacity=".8" d="M400 227l16 2m40 6 10 1m-77-13 4 .5m98 16 5 1m-157-21 11 2"/>
-        <path fill="#142234" d="M310 298l45-5v16l-45 6zm85-9 24-2v14l-24 3zm58-4 17-1v10l-17 2z"/>
-        <path fill="url(#red)" d="M224 269l18-62q6-19 26-19h36q30 0 32 24l1 59-4 30q-2 12-17 13l-65 8q-19 2-23-16l-5-24q-1-6 1-13z"/>
-        <path fill="#fff3ea" d="M229 253l13-46q6-19 26-19h36q23 0 30 16-9-10-29-10h-35q-18 0-24 15z"/>
-        <path fill="#15273e" d="M231 265l15-52q4-15 20-15h38q19 0 18 18l-3 39q-1 17-21 18l-56 2q-14 0-11-10z"/>
-        <path fill="url(#glass)" d="M235 257l12-36q1-5 8-5h57q6 0 5 7l-4 33q-1 6-11 7l-60 2q-10 0-7-8z"/>
-        <path fill="#7294b1" opacity=".32" d="M249 220l29-1-31 44-10-1zm36 0h9l-32 42h-8z"/>
-        <path stroke="#ffcc7d" stroke-width="3" stroke-linecap="round" d="M271 207h23"/>
-        <path fill="none" stroke="#0b1c32" stroke-width="2" d="M251 267l19-26m-8 4 15-7m10 26 15-23m-7 5 12-8"/>
-        <path fill="#f8f6eb" d="M223 275q23 8 49 7 26 0 65-22v11q-31 17-65 18-26 0-49-7z"/>
-        <path fill="#233047" d="M227 300q8 8 23 7l60-5q11-1 24-12l-2 14q-2 8-17 11l-63 8q-22 4-25-23z"/>
-        <path fill="#0e1929" d="M251 299l38-2 6 15-42 4z"/>
-        <path fill="#627387" d="M258 303l21-1 1 7-20 2z"/>
-        </g>
-        <g class="night" opacity=".88">
-          <circle cx="239" cy="292" r="24" fill="url(#headlight)"/>
-          <circle cx="303" cy="288" r="28" fill="url(#headlight)"/>
-          <path d="M300 289L197 309l55 10zM239 292l-91 11 49 9z" fill="#fff2bd" opacity=".17"/>
-        </g>
-        <path fill="#fffbd3" d="M230 287l13 3 5 6-13-2zm64 0 19-7-4 10-20 5z"/>
-        <path fill="none" stroke="#fc9c8f" stroke-width="2" d="M257 294h21"/>
-      </svg>
-      <div id="hero" class="hero" tabindex="-1" aria-label="Sledeći polazak"></div>
-    </div>
     <div class="route">
-      <div class="stations">
-        <div class="station"><small>Od</small><strong id="fromName">Krnjača most</strong></div>
-        <div class="station"><small>Do</small><strong id="toName">Vukov spomenik</strong></div>
+      <div class="stations"><span id="fromName">Krnjača most</span><svg role="img" aria-label="do" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg><span id="toName">Vukov spomenik</span></div>
+      <button id="swapBtn" aria-label="Zameni smer" title="Zameni smer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h14l-4 -4" /><path d="M17 14h-14l4 4" /></svg><span>Zameni smer</span></button>
+    </div>
+    <div class="hero">
+      <div id="hero" tabindex="-1" aria-label="Sledeći polazak"></div>
+      <div class="art" aria-hidden="true">
+<pre class="full"><span class="steam">                  (   )    (@@)   ( )   O
+       (@@@)  ( )</span>
+<span class="engine">      ====        ________                ___________
+  _D _|  |_______/        \__I_I_____===__|_________|</span>
+   |(_)---  |   H\________/ |   |        =|___ ___|
+   /     |  |   H  |  |     |   |         ||_| |_||
+  |      |  |   H  |__--------------------| [___] |
+  | ________|___H__/__|_____/[][]~\_______|       |
+  |/ |   |-----------I_____I [][] []  D   |=======|__
+<span class="wheels">__/ =| o |=-~~\  /~~\  /~~\  /~~\ ____Y___________|__
+ |/-=|___|=    ||    ||    ||    |_____/~\___/
+  \_/      \O=====O=====O=====O_/      \_/</span></pre>
+<pre class="compact"><span class="steam">         ( )  O
+    (@@)</span>
+<span class="engine">     ++      +------
+     ||      |+-+ |</span>
+   /---------|| | |
+  + ========  +-+ |
+<span class="wheels"> _|--O========O~\-+
+//// \_/      \_/</span></pre>
+        <div class="palette"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       </div>
-      <button id="swapBtn" aria-label="Zameni smer" title="Zameni smer">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V4L3 8m4-4 4 4M17 4v16l4-4m-4 4-4-4"/></svg>
-      </button>
     </div>
     <div id="weekendWarning" class="warning" role="status"></div>
   </section>
   <section class="board" aria-labelledby="boardTitle">
     <div class="board-head">
-      <h2 id="boardTitle">Red vožnje</h2>
-        <button class="icon-btn" id="refreshBtn" aria-label="Osveži polaske" title="Osveži polaske">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 8a7 7 0 0 1 12-2l2 6M4 12l2 6a7 7 0 0 0 12-2"/></svg>
-        </button>
-    </div>
+      <h2 id="boardTitle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h8" /><path d="M13 9h5" /><path d="M13 15h8" /><path d="M13 19h5" /><path d="M3 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" /><path d="M3 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" /></svg>Red vožnje</h2>
       <div class="board-tabs" role="group" aria-label="Prikaz polazaka">
         <button id="upcomingBtn" class="board-tab" aria-pressed="true">Naredni</button>
         <button id="pastBtn" class="board-tab" aria-pressed="false">Prošli</button>
+        <button class="icon-btn" id="refreshBtn" title="Osveži polaske" aria-label="Osveži polaske"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" /><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /></svg></button>
       </div>
+    </div>
     <table aria-labelledby="boardTitle">
       <thead><tr><th scope="col">Polazak</th><th scope="col">Krajnja stanica</th><th scope="col" id="arrivalLabel">Dolazak</th></tr></thead>
       <tbody id="trainList"></tbody>
     </table>
     <div class="board-actions">
       <button id="moreBtn" aria-controls="trainList" hidden>Prikaži sve polaske</button>
-      <button id="findBtn">Kada će voz?<svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 15V1M1 7l6-6 6 6"/></svg></button>
+      <button id="findBtn">Kada će voz?<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l0 14" /><path d="M18 11l-6 -6" /><path d="M6 11l6 -6" /></svg></button>
     </div>
   </section>
 </main>
 <footer><span>Red vožnje važi od 13.12.2026. do 11.12.2027.</span><span>Nezvanična aplikacija · Planirana vremena</span></footer>
 </div>
 <dialog id="infoDialog" aria-labelledby="modalTitle">
-<div class="modal-head"><h2 id="modalTitle">O aplikaciji</h2><button class="icon-btn" id="closeInfo" aria-label="Zatvori"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div class="modal-head"><h2 id="modalTitle">O aplikaciji</h2><button class="icon-btn" id="closeInfo" title="Zatvori" aria-label="Zatvori"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg></button></div>
 <p>Nezvanični red vožnje BG:voza između stanica Krnjača most i Vukov spomenik, u oba smera.</p>
 <p>Vremena polazaka i dolazaka su planirana. Aplikacija ne prikazuje kašnjenja uživo.</p>
 <p>Vikendom i državnim praznicima automatski se prikazuju samo vozovi predviđeni za taj dan.</p>
 <p>Red vožnje važi od 13.12.2026. do 11.12.2027.</p>
+<p>Lokomotiva iz programa sl © Toyoda Masashi · Tabler Icons © Paweł Kuna · JetBrains Mono</p>
 </dialog>
 <script>
 
@@ -533,7 +523,7 @@ function render(now=new Date()){
       <time class="next-time" datetime="${service.parts.key}T${next.time}">${next.time}</time>
       <div class="detail">
         <span class="countdown">${m===0?'Odmah':'Za '+waitText(m)}</span>
-        <span aria-hidden="true">·</span>
+        <span class="separator" aria-hidden="true">·</span>
         <span class="destination">Voz za ${destinationFor[next.dest]||destinations[next.dest]}</span>
       </div>`;
   }
