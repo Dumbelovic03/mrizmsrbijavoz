@@ -313,10 +313,27 @@ html:has(#notices[open]){overflow:hidden}
 <script>
 // Primenjujemo temu pre prvog prikaza stranice.
 const themeKey='bgvoz.tema';
-let selectedTheme;
-try{selectedTheme=localStorage.getItem(themeKey)}catch{}
-function applyTheme(){
-  const dark=selectedTheme!=='light';
+// Kolačić ostaje dostupan i kada pregledač ne dozvoli upis u localStorage.
+function readTheme(){
+  let saved;
+  try{
+    saved=document.cookie.split(/;\s*/).find(entry=>entry.startsWith(themeKey+'='))?.split('=')[1];
+  }catch{}
+  if(saved==='light'||saved==='dark')return saved;
+  // Zadržavamo i izbor sačuvan u ranijim verzijama aplikacije.
+  try{saved=localStorage.getItem(themeKey)}catch{}
+  if(saved==='light'||saved==='dark')return saved;
+  return document.documentElement.dataset.theme||'dark';
+}
+function saveTheme(theme){
+  try{
+    const path=new URL('.',location.href).pathname;
+    document.cookie=`${themeKey}=${theme}; Path=${path}; Max-Age=31536000; SameSite=Lax; Secure`;
+  }catch{}
+  try{localStorage.setItem(themeKey,theme)}catch{}
+}
+function applyTheme(theme=readTheme()){
+  const dark=theme==='dark';
   const root=document.documentElement;
   root.dataset.theme=dark?'dark':'light';
   document.querySelector('meta[name="theme-color"]').content=getComputedStyle(root).getPropertyValue('--paper').trim();
@@ -657,9 +674,13 @@ function render(now=new Date()){
 
 applyTheme();
 $('themeBtn').addEventListener('click',()=>{
-  selectedTheme=document.documentElement.dataset.theme==='dark'?'light':'dark';
-  applyTheme();
-  try{localStorage.setItem(themeKey,selectedTheme)}catch{}
+  const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  saveTheme(theme);
+  applyTheme(theme);
+});
+window.addEventListener('pageshow',()=>applyTheme());
+window.addEventListener('storage',event=>{
+  if(event.key===themeKey)applyTheme();
 });
 $('swapBtn').addEventListener('click',()=>{
   setDir(currentDir==='A'?'B':'A');
@@ -815,7 +836,7 @@ setInterval(render,15000);
 updateWeather();
 setInterval(updateWeather,60000);
 document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden){render();updateWeather();updateNotices();}
+  if(!document.hidden){applyTheme();render();updateWeather();updateNotices();}
 });
 
 // Javna saopštenja za putnike. Vremena iz objava nisu vremena sa naših stanica.
