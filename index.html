@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4f5ef">
+<meta name="theme-color" content="#101411">
 <meta name="description" content="Red vožnje BG:voza između Krnjače mosta i Vukovog spomenika.">
 <title>Gavrilo mrzi Srbijavoz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--paper:#f4f5ef;--white:#fff;--ink:#152219;--muted:#5c675e;--line:#dce2d8;--green:#c8f36c;--forest:#203e2d;--deep:#162e21;--soft:#e7eddf;--warn:#805515;--warnbg:#fff1d6;--font:'Geist',Arial,sans-serif}
+:root{color-scheme:dark;--paper:#101411;--white:#191f1b;--ink:#f1f4ef;--muted:#a4afa5;--line:#303a32;--green:#c8f36c;--forest:#1e3024;--deep:#162e21;--soft:#29372d;--warn:#f1ce87;--warnbg:#302719;--font:'Geist',Arial,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 var(--font);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -106,11 +106,49 @@ dialog::backdrop{background:#15221970;backdrop-filter:blur(3px)}
 .modal-head h2{font-size:25px;margin:0;letter-spacing:-.05em}
 dialog p{color:var(--muted);font-size:13px;line-height:1.75}
 dialog strong{color:var(--ink)}
-@media(min-width:800px){.left{position:sticky;top:20px}}
+
 @media(max-width:799px){.shell{padding:0 20px}header{height:74px}.layout{grid-template-columns:1fr;gap:18px}main{padding:25px 0}.intro{margin-bottom:18px}.intro-note{display:none}.hero{min-height:0}.quote{display:none}.mobile-quote{display:block!important}.board{padding:18px}.route-picker{padding:13px}.hero{padding:22px}.station strong{font-size:17px}footer{flex-direction:column;gap:3px}}
 .mobile-quote{display:none}
 @media(max-width:390px){.shell{padding:0 14px}.brand-name{font-size:14px}.mark{width:36px;height:36px;border-radius:11px}.brand{gap:8px}.header-right{gap:7px}#clock{font-size:17px}#dateDisplay{font-size:10px}.icon-btn{width:36px;height:36px}.board{padding:14px}.table-head,.train-row{gap:7px}.train-times strong{font-size:19px}.train-times small{font-size:11px}.train-destination strong{font-size:12px}.wait{font-size:12px}.hero-times strong{font-size:28px}.station strong{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.mark{background:var(--green);color:#17231a}
+.intro{margin-bottom:22px}h1{margin:0;font-size:clamp(32px,5vw,48px);letter-spacing:-.055em}
+.route-picker{padding:18px;margin-bottom:12px;border-radius:18px}
+.station{padding:2px 0}.station small{font-size:11px}.station strong{font-size:clamp(16px,2vw,20px);letter-spacing:-.035em}
+.swap{background:var(--soft);color:var(--green)}.swap:hover{background:var(--green);color:var(--paper)}
+.find-btn{width:100%;background:var(--green);color:#152219;border:0;border-radius:14px;min-height:54px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:750;margin-bottom:18px}
+.find-btn:hover{background:#d7fa92}button:focus-visible{outline-color:var(--green)}
+.warning{border-color:#655133}
+.hero{min-height:0;background:#1c3023;border:1px solid #354d38;border-radius:22px;padding:24px;scroll-margin-top:20px}
+.hero:focus{outline:none}.hero::after{display:none}
+.hero-label{font-size:12px;letter-spacing:.07em}
+.train-badge{font-size:12px;letter-spacing:0;font-weight:600;border-color:#75925066;background:#c8f36c0b}
+.countdown{font-size:clamp(64px,8vw,92px);margin:13px 0 2px;letter-spacing:-.07em}
+.countdown.long{font-size:clamp(35px,5vw,55px)}
+.hero-caption{color:#bbcabc;font-size:13px}
+.hero-times{margin-top:20px;padding-top:17px}
+.hero-times small{font-size:11px;letter-spacing:.08em;color:#b9cbb9}
+.hero-times strong{font-size:36px;font-weight:650}
+.station-caption{display:block;font-size:12px;color:#c5d1c5;line-height:1.35;margin-top:2px}
+.empty-hero{min-height:185px}.empty-hero h2{font-size:27px}
+.board{border-radius:22px}.refresh{color:var(--muted)}.refresh:hover{color:var(--ink)}
+.board-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--paper);border:1px solid var(--line);padding:4px;border-radius:12px;margin-top:18px}
+.board-tab{border:1px solid transparent;background:transparent;border-radius:8px;min-height:39px;color:var(--muted);font-weight:650;font-size:13px}
+.board-tab[aria-pressed="true"]{background:var(--soft);color:var(--green);border-color:#415140}
+.table-head,.train-row{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1.15fr);gap:10px}
+.table-head{font-size:10px;letter-spacing:.035em;padding-top:16px}.table-head span:last-child{text-align:left}
+.train-row{border-color:var(--line);min-height:66px;padding:11px 0}
+.departure strong,.arrival{font-size:23px;font-weight:650;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1.2}
+.departure small{font-size:11px;color:var(--muted);display:block;margin-top:4px;line-height:1.2}
+.departure small.soon{color:var(--green)}.arrival{color:#c6d0c7;font-size:20px;font-weight:550}
+.train-destination strong{font-size:13px;font-weight:600}
+.next-row{background:#263b27;margin:0 -9px;padding:11px 9px;border-radius:10px;border:0}
+.next-row .departure strong{color:var(--green)}
+.past-row .departure strong,.past-row .arrival,.past-row .train-destination strong{color:var(--muted)}
+dialog::backdrop{background:#050805b5}
+@media(max-width:799px){.hero{padding:21px;scroll-margin-top:14px}.board{padding:17px}.intro{margin-bottom:16px}.layout{gap:18px}.route-picker{padding:14px}.station strong{font-size:17px}.hero-times strong{font-size:33px}}
+@media(max-width:390px){.table-head,.train-row{gap:7px}.departure strong{font-size:21px}.arrival{font-size:19px}.train-destination strong{font-size:12px}.station strong{font-size:15px}.station small{font-size:10px}.hero-times strong{font-size:30px}}
 </style>
 </head>
 <body>
@@ -120,27 +158,29 @@ dialog strong{color:var(--ink)}
   <div class="header-right"><div class="time-top"><div id="clock">--:--</div><div id="dateDisplay"></div></div><button class="icon-btn" id="infoBtn" aria-label="O aplikaciji"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></button></div>
 </header>
 <main>
-  <div class="intro"><div><div class="eyebrow">Red vožnje 2026 / 27</div><h1>Kada će voz?</h1></div><p class="intro-note">Dve stanice. Jedno pitanje. Bez nepotrebnog čekanja.</p></div>
+  <div class="intro"><div><h1>Red vožnje</h1></div></div>
   <div class="layout">
     <section class="left" aria-label="Sledeći polazak">
       <div class="route-picker">
-        <div class="picker-label">Tvoja relacija</div>
-        <div class="route-control"><div class="station"><small>Od</small><strong id="fromName">Krnjača most</strong></div><button class="swap" id="swapBtn" aria-label="Zameni smer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg></button><div class="station"><small>Do</small><strong id="toName">Vukov spomenik</strong></div></div>
-        <div class="route-options" role="group" aria-label="Izaberi smer"><button class="dir-btn" id="btnDirA" aria-pressed="true">Krnjača → Vukov</button><button class="dir-btn" id="btnDirB" aria-pressed="false">Vukov → Krnjača</button></div>
+        
+        <div class="route-control"><div class="station"><small>Polazak sa stanice</small><strong id="fromName">Krnjača most</strong></div><button class="swap" id="swapBtn" aria-label="Zameni smer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg></button><div class="station"><small>Dolazak na stanicu</small><strong id="toName">Vukov spomenik</strong></div></div>
+        
       </div>
+      <button class="find-btn" id="findBtn">Kada će voz? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></button>
       <div id="weekendWarning" class="warning" role="status"></div>
-      <div id="hero" class="hero" aria-label="Najbliži voz"></div>
-      <div class="quote"><div class="quote-label">Citat dana</div><p id="quoteText"></p><cite id="quoteRef"></cite></div>
+      <div id="hero" class="hero" tabindex="-1" aria-label="Najbliži voz"></div>
+      
     </section>
     <section class="right" aria-label="Tabla polazaka">
       <div class="board">
         <div class="board-head"><div><h2>Tabla polazaka</h2><div class="board-sub" id="boardSub">Danas · po redu vožnje</div></div><button class="refresh" id="refreshBtn" aria-label="Osveži polaske"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 8a7 7 0 0 1 12-2l2 6M4 12l2 6a7 7 0 0 0 12-2"/></svg><span>Osveži</span></button></div>
-        <div class="table-head"><span>Polazak / dol.</span><span>Destinacija</span><span>Čekanje</span></div>
+        <div class="board-tabs" role="group" aria-label="Prikaz polazaka"><button id="upcomingBtn" class="board-tab" aria-pressed="true">Naredni</button><button id="pastBtn" class="board-tab" aria-pressed="false">Prošli</button></div>
+        <div class="table-head"><span>Polazak</span><span>Dolazak</span><span>Krajnja stanica</span></div>
         <div id="trainList"></div>
         <button class="show-more" id="moreBtn" hidden>Prikaži sve polaske</button>
         <div class="board-foot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Planirana vremena, ne praćenje uživo.</span></div>
       </div>
-      <div class="quote mobile-quote"><div class="quote-label">Citat dana</div><p id="quoteTextMobile"></p><cite id="quoteRefMobile"></cite></div>
+      
     </section>
   </div>
 </main>
@@ -269,92 +309,8 @@ const PUBLIC_HOLIDAYS = [
 ];
 
 // ══════════════════════════════════════════════════════════
-// QUOTES
 // ══════════════════════════════════════════════════════════
-const QUOTES = [
-  {ref:"Psalam 23:1",        text:"Gospod je pastir moj, ništa mi neće nedostajati."},
-  {ref:"Filipljanima 4:13",  text:"Sve mogu u onome koji me osnažuje."},
-  {ref:"Rimljanima 8:28",    text:"Znamo da Bog sve vodi na dobro onima koji ga ljube."},
-  {ref:"Jovan 3:16",         text:"Bog je toliko ljubio svet da je dao svog jedinorođenog Sina."},
-  {ref:"Isaija 41:10",       text:"Ne boj se, jer sam s tobom; ne plaši se, jer sam Bog tvoj."},
-  {ref:"Psalam 46:1",        text:"Bog je utočište i snaga, pomoćnik u nevolji uvek spreman."},
-  {ref:"Matej 6:33",         text:"Tražite najpre carstvo Božje i pravdu njegovu, i sve će vam se dodati."},
-  {ref:"Jakov 1:5",          text:"Ako kome nedostaje mudrosti, neka moli Boga, koji svima daje velikodušno."},
-  {ref:"Rimljanima 12:2",    text:"Ne prilagođavajte se ovom svetu, nego se obnavljajte umom svojim."},
-  {ref:"Psalam 118:24",      text:"Ovo je dan koji je Gospod učinio; radujmo se i veselimo se njemu."},
-  {ref:"Jeremija 29:11",     text:"Jer ja znam planove koje imam za vas – planove mira, a ne nesreće."},
-  {ref:"Filipljanima 4:6",   text:"Ne brinite se ni za što, nego u svemu molitvom iznesite molbe Bogu."},
-  {ref:"Matej 7:7",          text:"Tražite i daće vam se; kucajte i otvoriće vam se."},
-  {ref:"Psalam 37:4",        text:"Uživaj u Gospodu i daće ti srca tvoja što želi."},
-  {ref:"1. Korinćanima 13:4",text:"Ljubav je strpljiva, ljubav je dobrostiva; ne zavidi, ne hvasta se."},
-  {ref:"Psalam 34:18",       text:"Blizu je Gospod onima koji su slomljena srca."},
-  {ref:"Isaija 40:31",       text:"Oni koji čekaju Gospoda dobijaju novu snagu, lete kao orlovi."},
-  {ref:"1. Petrova 5:7",     text:"Sve svoje brige bacite na njega, jer mu je stalo do vas."},
-  {ref:"Psalam 121:1-2",     text:"Podižem oči ka planinama – pomoć mi dolazi od Gospoda."},
-  {ref:"Matej 11:28",        text:"Dođite k meni svi koji ste umorni i opterećeni, i ja ću vas odmoriti."},
-  {ref:"1. Jovanova 4:18",   text:"U ljubavi nema straha, jer savršena ljubav izbacuje strah."},
-  {ref:"Efescima 6:10",      text:"Na kraju, budite jaki u Gospodu i u njegovoj sili."},
-  {ref:"Psalam 27:1",        text:"Gospod je svetlost moja i spasenje moje – koga da se bojim?"},
-  {ref:"Proverbi 3:5-6",     text:"Uzdaj se u Gospoda svim srcem, i ne oslanjaj se na svoj razum."},
-  {ref:"2. Korinćanima 5:7", text:"Jer mi hodimo verom, a ne videći."},
-  {ref:"Hebrejima 11:1",     text:"Vera je pouzdanje u ono čemu se nadamo i uverenje u ono što ne vidimo."},
-  {ref:"Luka 1:37",          text:"Za Boga ništa nije nemoguće."},
-  {ref:"Psalam 37:5",        text:"Predaj Gospodu putove svoje i uzdaj se u njega – on će delovati."},
-  {ref:"Rimljanima 15:13",   text:"Bog neka vas ispuni svakom radošću i mirom u veri."},
-  {ref:"2. Timoteju 1:7",    text:"Bog nam nije dao duha straha, nego moći, ljubavi i razuma."},
-  {ref:"Psalam 56:3",        text:"Kad se bojim, uzdam se u tebe."},
-  {ref:"Isaija 43:2",        text:"Kad prođeš kroz vode, ja ću biti s tobom; neće te potopiti."},
-  {ref:"Jovan 14:6",         text:"Ja sam put, istina i život; niko ne dolazi Ocu osim kroz mene."},
-  {ref:"Filipljanima 4:19",  text:"Bog će po svom bogatstvu u Hristu Isusu zadovoljiti sve vaše potrebe."},
-  {ref:"Matej 6:34",         text:"Ne brinite se za sutra; sutra će brinuti za sebe."},
-  {ref:"Psalam 37:7",        text:"Budi miran pred Gospodom i strpljivo čekaj na njega."},
-  {ref:"Rimljanima 8:31",    text:"Ako je Bog za nas, ko će protiv nas?"},
-  {ref:"2. Korinćanima 12:9",text:"Moja milost ti je dovoljna, jer snaga se u slabosti pokazuje savršeno."},
-  {ref:"Psalam 40:1",        text:"Čekao sam Gospoda; On se nagnuo k meni i poslušao moj vapaj."},
-  {ref:"Luka 6:31",          text:"Što hoćeš da ljudi čine tebi, čini i ti njima."},
-  {ref:"Psalam 119:105",     text:"Reč tvoja je svetiljka za stopala moja i svetlo na stazi mojoj."},
-  {ref:"Jovan 8:12",         text:"Ja sam svetlost sveta; ko ide za mnom, neće hodati u tami."},
-  {ref:"Rimljanima 6:23",    text:"Plaća greha je smrt, a dar Božiji je život večni u Hristu Isusu."},
-  {ref:"Proverbi 16:3",      text:"Predaj Gospodu dela svoja i tvoje planove će biti uspešni."},
-  {ref:"1. Korinćanima 10:13",text:"Bog neće dozvoliti da budete iskušani preko snage; daće i izlaz."},
-  {ref:"Isaija 54:17",       text:"Nijedno oružje koje se protiv tebe stvara neće uspevati."},
-  {ref:"Matej 28:20",        text:"I gle, ja sam s vama svakoga dana do svršetka sveta."},
-  {ref:"Jovan 15:13",        text:"Veće ljubavi niko nema nego što da život svoj za prijatelje."},
-  {ref:"Rimljanima 8:39",    text:"Ništa ne može odvojiti nas od ljubavi Božje u Hristu Isusu."},
-  {ref:"Psalam 46:10",       text:"Budite mirni i znajte da sam ja Bog."},
-  {ref:"Psalam 27:14",       text:"Čekaj Gospoda; budi hrabar i neka ti srce bude čvrsto."},
-  {ref:"Jovan 16:33",        text:"U svetu ćete imati nevolju; ali budite hrabri, ja sam pobedio svet."},
-  {ref:"Psalam 62:1-2",      text:"Moja duša se smiruje samo u Bogu; spasenje moje dolazi od njega."},
-  {ref:"Filipljanima 1:6",   text:"Onaj koji je počeo dobro delo u vama, izvršiće ga do dana Hrista Isusa."},
-  {ref:"Rimljanima 12:12",   text:"Radujte se u nadi, budite strpljivi u nevolji, u molitvi postojani."},
-  {ref:"Psalam 37:23-24",    text:"Gospod usmerava korake čoveka; i ako padne, neće biti oboren."},
-  {ref:"Rimljanima 8:1",     text:"Nema više osude za one koji su u Hristu Isusu."},
-  {ref:"Luka 18:27",         text:"Što je nemoguće ljudima, moguće je Bogu."},
-  {ref:"1. Korinćanima 15:58",text:"Budite postojani, radite u Gospodu uvek."},
-  {ref:"Efescima 3:20",      text:"On može da učini daleko više nego što tražimo ili mislimo."},
-  {ref:"Jovan 10:10",        text:"Ja sam došao da imaju život, i to u izobilju."},
-  {ref:"Psalam 62:5",        text:"Duša moja, samo u Bogu mir pronađi."},
-  {ref:"Proverbi 3:7",       text:"Ne budi mudar u očima svojim; boj se Gospoda i kloni se zla."},
-  {ref:"Psalam 50:15",       text:"Zovi me u nevolji svojoj i izbaviću te."},
-  {ref:"Psalam 136:1",       text:"Hvalite Gospoda, jer je dobar; jer njegova milost je doveka."},
-  {ref:"Isaija 26:3",        text:"Onome koji je ustrajan u misli, čuvaš savršeni mir."},
-  {ref:"Psalam 119:11",      text:"U srcu svom čuvam reč tvoju da ne sagrešim protiv tebe."},
-  {ref:"Psalam 19:7",        text:"Zakon Gospodnji je savršen, dušu osvežava."},
-  {ref:"Psalam 33:20-22",    text:"Duša naša se uzda u Gospoda; On je pomoć i štit naš."},
-];
 
-const WEEKEND_MSGS = [
-  "🛋️ Vikend je — ne žuri ni Gavrilo. Deo vozova na obe linije ima slobodan dan.",
-  "😴 Subota/Nedelja. SrbijaVoz odmara. Deo polazaka otišao kući.",
-  "☕ Vikend red vožnje. Manje vozova, ista količina strpljenja.",
-  "🥱 Vikend. Gavrilo razume. SrbijaVoz manje vozi — ostali idu.",
-  "🎉 Vikend! Deo vozova se slaže sa Gavrilom i ne dolazi.",
-];
-const HOLIDAY_MSGS = [
-  "🎊 Državni praznik. SrbijaVoz slavi tako što ne vozi neke polaske na obe linije.",
-  "🕯️ Praznik je. Deo vozova ima slobodan dan.",
-  "🏳️ Državni praznik. Gavrilo ti želi lepo slavlje i strpljenje na peronu.",
-];
 
 // ══════════════════════════════════════════════════════════
 // STATE & HELPERS
@@ -362,6 +318,7 @@ const HOLIDAY_MSGS = [
 
 let currentDir = 'A';
 let showAll = false;
+let boardMode = "upcoming";
 let lastWarningKey = '';
 const $ = id => document.getElementById(id);
 const zone = 'Europe/Belgrade';
@@ -379,6 +336,7 @@ function getTrains(dir,p){
 const destinations={B:'Batajnica',R:'Resnik',L:'Lazarevac',C:'Beograd Centar',Z:'Zemun',O:'Ovča'};
 function waitText(m){if(m<=0)return 'Odmah';if(m<60)return m+' min';return Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');}
 function setDir(dir){currentDir=dir;showAll=false;render();}
+function setBoardMode(mode){boardMode=mode;showAll=false;render();}
 function render(now=new Date()){
   const p=localParts(now);
   const isA=currentDir==='A';
@@ -386,44 +344,51 @@ function render(now=new Date()){
   $('clock').textContent=p.hour+':'+p.minute;
   $('dateDisplay').textContent=p.day+'.'+p.month+'.'+p.year+'.';
   $('fromName').textContent=from;$('toName').textContent=to;
-  $('btnDirA').setAttribute('aria-pressed',String(isA));$('btnDirB').setAttribute('aria-pressed',String(!isA));
+  $('upcomingBtn').setAttribute('aria-pressed',String(boardMode==='upcoming'));$('pastBtn').setAttribute('aria-pressed',String(boardMode==='past'));
   const holiday=PUBLIC_HOLIDAYS.includes(p.key), weekend=['Sat','Sun'].includes(p.weekday);
   const expired=p.key<'2026-12-13'||p.key>'2027-12-11';
   const key=p.key+'|'+holiday+'|'+weekend+'|'+expired;
   if(key!==lastWarningKey){
     const w=$('weekendWarning');
     w.classList.toggle('visible',expired||holiday||weekend);
-    w.textContent=expired?'Red vožnje nije potvrđen za ovaj datum.':holiday?HOLIDAY_MSGS[Number(p.day)%HOLIDAY_MSGS.length]:weekend?WEEKEND_MSGS[Number(p.day)%WEEKEND_MSGS.length]:'';
+    w.textContent=expired?'Red vožnje nije potvrđen za ovaj datum.':holiday?'Državni praznik · važi praznični red vožnje.':weekend?'Vikend · važi vikend red vožnje.':'';
     lastWarningKey=key;
   }
-  const q=QUOTES[(Number(p.year)*10000+Number(p.month)*100+Number(p.day))%QUOTES.length];
-  for(const suffix of ['', 'Mobile']){$('quoteText'+suffix).textContent='„'+q.text+'“';$('quoteRef'+suffix).textContent=q.ref;}
-  const trains=expired?[]:getTrains(currentDir,p).filter(t=>t.mins>=p.mins);
+  const all=expired?[]:getTrains(currentDir,p);
+  const trains=all.filter(t=>t.mins>=p.mins);
+  const past=all.filter(t=>t.mins<p.mins).reverse();
   const next=trains[0];
-  $('boardSub').textContent=expired?'Van perioda važenja':trains.length+' preostalih polazaka · danas';
+  const isPast=boardMode==='past', shown=isPast?past:trains;
+  $('boardSub').textContent=expired?'Van perioda važenja':isPast?past.length+' prošlih · danas':trains.length+' preostalih · danas';
   if(!next){
-    $('hero').innerHTML='<div class="empty-hero"><div class="hero-label">Sledeći voz</div><h2>'+(expired?'Red vožnje nije potvrđen.':'Nema više vozova danas.')+'</h2><p>'+(expired?'Proveri važeći zvanični red vožnje.':'Zadnji voz je otišao. Gavrilo predlaže taksi.')+'</p></div>';
-    $('trainList').innerHTML='<div class="board-empty">Nema dostupnih polazaka.</div>';$('moreBtn').hidden=true;return;
+    $('hero').innerHTML='<div class="empty-hero"><div class="hero-label">Sledeći polazak</div><h2>'+(expired?'Red vožnje nije potvrđen.':'Nema više vozova danas.')+'</h2><p>'+(expired?'Proveri važeći zvanični red vožnje.':'Prošle polaske možeš pogledati u tabli.')+'</p></div>';
+  }else{
+    const m=next.mins-p.mins;
+    const countdown=m===0?'<span>Odmah</span>':m<60?'<span>'+m+'</span><span class="unit">min</span>':'<span>'+Math.floor(m/60)+' h '+(m%60?m%60+' min':'')+'</span>';
+    $('hero').innerHTML='<div class="hero-top"><span class="hero-label">Sledeći polazak</span><span class="train-badge">'+destinations[next.dest]+'</span></div>'+
+    '<div class="countdown '+(m===0||m>=60?'long':'')+'">'+countdown+'</div><div class="hero-caption">'+(m===0?'Planiran za ovaj minut':'Do polaska')+'</div>'+
+    '<div class="hero-times"><div><small>POLAZAK</small><strong>'+next.time+'</strong><span class="station-caption">'+from+'</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><div><small>DOLAZAK</small><strong>'+next.arrival+'</strong><span class="station-caption">'+to+'</span></div></div>';
   }
-  const m=next.mins-p.mins;
-  const countdown=m===0?'<span>Odmah</span>':m<60?'<span>'+m+'</span><span class="unit">min</span>':'<span>'+Math.floor(m/60)+' h '+(m%60?m%60+' min':'')+'</span>';
-  $('hero').innerHTML='<div class="hero-top"><span class="hero-label">Sledeći polazak</span><span class="train-badge">BG:VOZ</span></div>'+
-    '<div class="countdown '+(m===0||m>=60?'long':'')+'">'+countdown+'</div>'+
-    '<div class="hero-caption">'+(m===0?'Voz je planiran za ovaj minut.':'Do planiranog polaska')+'</div>'+
-    '<div class="hero-times"><div><small>Polazak · '+from+'</small><strong>'+next.time+'</strong></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><div><small>Dolazak · '+to+'</small><strong>'+next.arrival+'</strong></div></div>'+
-    '<div class="hero-dest"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 10h14M12 3v7M8 21l3-3m5 3-3-3M9 14h.01M15 14h.01"/></svg> Krajnja stanica: <strong>'+destinations[next.dest]+'</strong></div>';
-  const list=showAll?trains:trains.slice(0,7);
-  $('trainList').innerHTML=list.map((t,i)=>{
-    const w=t.mins-p.mins;
-    return '<div class="train-row '+(i===0?'next-row':'')+'"><div class="train-times"><strong>'+t.time+'</strong><small>→ '+t.arrival+'</small></div><div class="train-destination"><strong>'+destinations[t.dest]+'</strong><small>'+(i===0?'Sledeći voz':'BG:voz')+'</small></div><div class="wait '+(w<=10?'soon':'')+'">'+waitText(w)+'</div></div>';
-  }).join('');
-  $('moreBtn').hidden=trains.length<=7;
-  $('moreBtn').textContent=showAll?'Prikaži manje':'Prikaži još '+(trains.length-7)+' polazaka';
+  const list=showAll?shown:shown.slice(0,7);
+  $('trainList').innerHTML=list.length?list.map((t,i)=>{
+    const w=t.mins-p.mins, state=isPast?'Pre '+waitText(-w):w===0?'Odmah':'Za '+waitText(w);
+    return '<div class="train-row '+(isPast?'past-row':i===0?'next-row':'')+'"><div class="departure"><strong>'+t.time+'</strong><small class="'+(!isPast&&w<=10?'soon':'')+'">'+state+'</small></div><div class="arrival">'+t.arrival+'</div><div class="train-destination"><strong>'+destinations[t.dest]+'</strong></div></div>';
+  }).join(''):'<div class="board-empty">'+(expired?'Nema dostupnih polazaka.':isPast?'Još nema prošlih polazaka danas.':'Nema više polazaka danas.')+'</div>';
+  $('moreBtn').hidden=shown.length<=7;
+  $('moreBtn').textContent=showAll?'Prikaži manje':'Prikaži još '+(shown.length-7)+' polazaka';
   $('moreBtn').setAttribute('aria-expanded',String(showAll));
 }
+
 $('swapBtn').addEventListener('click',()=>setDir(currentDir==='A'?'B':'A'));
-$('btnDirA').addEventListener('click',()=>setDir('A'));
-$('btnDirB').addEventListener('click',()=>setDir('B'));
+$('upcomingBtn').addEventListener('click',()=>setBoardMode('upcoming'));
+$('pastBtn').addEventListener('click',()=>setBoardMode('past'));
+$('findBtn').addEventListener('click',()=>{
+  render();
+  const hero=$('hero'), reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  hero.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});
+  hero.focus({preventScroll:true});
+  if(!reduced&&hero.animate)hero.animate([{boxShadow:'0 0 0 0 #c8f36c55'},{boxShadow:'0 0 0 8px #c8f36c00'}],{duration:750,easing:'ease-out'});
+});
 $('refreshBtn').addEventListener('click',()=>render());
 $('moreBtn').addEventListener('click',()=>{showAll=!showAll;render();});
 $('infoBtn').addEventListener('click',()=>$('infoDialog').showModal());
