@@ -259,6 +259,51 @@ footer{font-size:12px;color:var(--muted);margin-top:22px;padding-top:18px;border
   .outlook{padding:12px 10px;font-size:14px;gap:9px}
   .outlook-icon{width:34px;height:34px}
 }
+/* Današnja obaveštenja */
+.header-actions,.notice-heading,.notice-filters,.notice-meta,.notice-bottom{display:flex;align-items:center;gap:8px}
+#noticeBtn{position:relative}
+#noticeBadge:not([hidden]){
+  position:absolute;top:-5px;right:-4px;display:grid;place-items:center;
+  padding:0 4px;min-width:20px;height:20px;border-radius:14px;
+  background:var(--red);color:white;font-size:11px;font-weight:800;
+}
+html:has(#notices[open]){overflow:hidden}
+#notices{
+  background:#0e1c40;color:var(--ink);border:1px solid var(--edge);
+  width:min(510px,calc(100% - 24px));padding:0;overflow:hidden;
+  max-height:88vh;max-height:min(88dvh,740px);border-radius:26px;
+  box-shadow:0 18px 75px #01082560;
+}
+[data-theme="light"] #notices{background:var(--paper)}
+#notices[open]{display:flex;flex-direction:column;animation:appear .24s ease-out}
+#notices::backdrop{background:#010821a1;backdrop-filter:blur(8px)}
+.notice-heading,.notice-meta,.notice-bottom{justify-content:space-between}
+.notice-heading{padding:18px 18px 14px}
+.notice-heading h2{font-size:22px;letter-spacing:-.045em}
+#noticeDate,.notice-meta,.notice-bottom{font-size:13px;font-weight:600;color:var(--sub)}
+.notice-filters{border:1px solid var(--edge);background:var(--glass);border-radius:26px;padding:3px;margin:0 16px 8px}
+.notice-filters button{flex:1;font-size:14px;font-weight:750;min-height:38px;border-radius:22px}
+.notice-filters [aria-pressed="true"]{background:var(--active);color:var(--on-active)}
+#noticeList{padding:0 18px;overscroll-behavior:contain;overflow-y:auto;scrollbar-width:thin}
+#noticeList article{padding:14px 0 18px}
+#noticeList article+article,.notice-bottom{border-top:1px solid var(--edge)}
+#notices a{display:inline-flex;align-items:center;gap:4px;color:var(--ink);text-decoration:none;min-height:32px;font-weight:700}
+#notices a:hover{text-decoration:underline}
+#notices a svg{width:16px;height:16px}
+#noticeList h3{font-size:16px;line-height:1.35;margin:6px 0}
+#noticeList p{white-space:pre-line;line-height:1.55;overflow-wrap:anywhere;font-size:15px}
+#noticeList>p{margin:20px 0;color:var(--sub)}
+.notice-bottom{padding:10px 18px;flex-wrap:wrap}
+#noticeRetry{font-weight:700;text-decoration:underline;margin-bottom:16px}
+@media(max-width:380px){
+  .header-actions{gap:4px}
+  .header-actions .icon-btn{width:40px;height:40px}
+  .notice-bottom{font-size:12px;padding-inline:12px}
+}
+@media(max-height:520px){
+  #notices{max-height:97dvh}
+  .notice-heading,.notice-bottom{padding-block:5px}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   #findBtn:active{transform:none}
@@ -314,7 +359,12 @@ Zastava Srbije · https://flagcdn.com/w80/rs.png
 <div class="ambient" aria-hidden="true"></div>
 <div class="shell">
 <header>
-  <button class="icon-btn" id="themeBtn" aria-label="Promeni temu"><svg aria-hidden="true" class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" /></svg><svg aria-hidden="true" class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></svg></button>
+  <div class="header-actions">
+    <button class="icon-btn" id="themeBtn" aria-label="Promeni temu"><svg aria-hidden="true" class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" /></svg><svg aria-hidden="true" class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></svg></button>
+    <button id="noticeBtn" class="icon-btn" title="Današnja obaveštenja" aria-label="Današnja obaveštenja" aria-haspopup="dialog" aria-controls="notices">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg><span id="noticeBadge" aria-hidden="true" hidden></span>
+    </button>
+  </div>
   <div class="identity">
     <h1 class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1CAMAAADh9px2AAAA2FBMVEXGNjzv7+77+vrc1NLCz9zi3Nvm4+L///8MQHaXOEu+aCjMe3wNQXduU3Hz8/PZx8bNb3HANDfWpCvl09LOr6/DkSeEUWrKYGK/cyXeubjAXizCWFbPiYu9QDHRoaK9fR+sTVnUz8zix8a8aWvQhILWlJW/P0DCTi7AfXfx2tvenqDETlHQkSj57u3KiEXFkZLFRkvIPELAgEa/c1WldCPaqqvNgyjAeDjUu3iHWHC9hofIpmrCm0j14+TKcyq2jS18YzvMq4PNsGm+qItlcV2xOT2dfGGgMT6g9kFxAAACiUlEQVRYw+3V2XKbMBQGYElEUgItiMVlh7AaDI53O/ESZ+/7v1FFe+l0xq7oXf4ZpOGCbw46EgDwlf+aYd+e3LP48+mmP0wvq+rj7aOqGr0Prly87jaycx97m93zohT2qt3xJQRAvnd4qS/7XS5YZbkLvc6S/wyyvvcFK3zmxl4HniED/bjXvWfRl17EtjyQg3i5zr3YsZ25cIuX83jpbOQjv5bxYine6DCWjbUxMFo+OnEP21uXB12Ov8dlHxvx6Wh4hvFm8HHwdNmjNye57XI3n9914ZPf3d+cG3B9ku+zWTMtFykDsxlzF+W0mc0evl2fmc9AwMbs0XhVU+CqlrH21Rz8EAKn6lgPvc0YTmu08UJgIl8MLKjqg9BzaYRMbwimEI3EwFRFJm/XiGLq8tmlai0GQojhCDQEqpDYIFAxVMXAJCEEVROrS5QhTJJErMupJGE8aYJMVQK/wliSNGFQ0raZoiAlYJmmSVgYxETbsoKDRZBpXYliayjxNZS2LM9RkSuVREgiCKYJgdhCiFJ+WZJKJCwGuilUzUmxWiF3VWw1FZqmGBiZHMyUSEF5FNymHHTFwABDGEVZ0HW5mkQQmoJHjxEIFS1TGAczK+cHJxADbUIsV3PfbaS8W5IWYaI8XJ8NXp3EYrXrv2irbGJNtpF2769MJbo6N4CeBDFmPzo+mCQ4sYDvOA1jNT03n4BUkdvW0wE/LxjrYLhuHZsKgbXsDI2hjiW+o8vQ4D/pVAykufzYtgrBkJCibdfyBQV+DiKmx8Nc03CiFeEgtMeiIB0zOaxNExNyKB/tAxUGKRo1Lv9CEHPlF5fU91eQ0sOosW17WtSU9gN2Zn2gFwfQnvMFfoH/kF/Ap4ldguVJSAAAAABJRU5ErkJggg==" width="30" height="20" alt="">BG:voz</h1>
     <div class="current"><span id="dateDisplay"></span><span aria-hidden="true">·</span><span id="clock">--:--</span></div>
@@ -355,6 +405,28 @@ Zastava Srbije · https://flagcdn.com/w80/rs.png
 </main>
 <footer><span>Planirani polasci od 13.12.2026. do 11.12.2027.</span><span>Prognoza <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span></footer>
 </div>
+<dialog id="notices" aria-labelledby="noticeTitle">
+  <div class="notice-heading">
+    <div><h2 id="noticeTitle">Obaveštenja</h2><p id="noticeDate"></p></div>
+    <button id="noticeClose" class="icon-btn" aria-label="Zatvori" autofocus><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg></button>
+  </div>
+  <div class="notice-filters" role="group" aria-label="Prikaži obaveštenja">
+    <button id="noticeBG" aria-pressed="true">BG:voz</button>
+    <button id="noticeAll" aria-pressed="false">Sva</button>
+  </div>
+  <div id="noticeList" tabindex="0" role="region" aria-label="Današnje objave"></div>
+  <div class="notice-bottom">
+    <span id="noticeUpdated" role="status"></span>
+    <a href="https://w3.srbvoz.rs/redvoznje/" target="_blank" rel="noopener noreferrer">Zvanični red vožnje <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6" /><path d="M11 13l9 -9" /><path d="M15 4h5v5" /></svg></a>
+  </div>
+</dialog>
+<template id="noticeArticle">
+  <article>
+    <div class="notice-meta"><time></time><a target="_blank" rel="noopener noreferrer">Izvor <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6" /><path d="M11 13l9 -9" /><path d="M15 4h5v5" /></svg></a></div>
+    <h3></h3>
+    <p></p>
+  </article>
+</template>
 <script>
 
 // ══════════════════════════════════════════════════════════
@@ -743,8 +815,141 @@ setInterval(render,15000);
 updateWeather();
 setInterval(updateWeather,60000);
 document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden){render();updateWeather();}
+  if(!document.hidden){render();updateWeather();updateNotices();}
 });
+
+// Javna saopštenja za putnike. Vremena iz objava nisu vremena sa naših stanica.
+const noticeSource='https://www.srbvoz.rs/wp-json/wp/v2/info_post';
+const letters='абвгдђежзијклљмнњопрстћуфхцчџш';
+const latin='a b v g d đ e ž z i j k l lj m n nj o p r s t ć u f h c č dž š'.split(' ');
+function noticeText(html){
+  // Šablon ostaje izvan dokumenta. Prikazujemo samo tekst, bez tuđih HTML elemenata.
+  const template=document.createElement('template');
+  template.innerHTML=html.replace(/<\s*(?:br\b[^>]*|\/p|\/li|\/div)>/gi,'\n').replace(/<li\b[^>]*>/gi,'• ');
+  template.content.querySelectorAll('script,style').forEach(node=>node.remove());
+  return template.content.textContent.replace(/[^\S\n]+/g,' ').replace(/ *\n\s*/g,'\n').trim()
+    .replace(/[а-яђјљњћџ]/gi,ch=>{
+      const lower=ch.toLowerCase(),value=latin[letters.indexOf(lower)];
+      if(!value)return ch;
+      return ch===lower?value:value[0].toUpperCase()+value.slice(1);
+    });
+}
+function readNotice(item,day){
+  const published=new Date(item.date_gmt+'Z');
+  if(!Number.isFinite(published.getTime()))return;
+  const p=localParts(published);
+  if(p.key!==day)return;
+  const title=noticeText(item.title.rendered);
+  const body=noticeText(item.content.rendered)
+    .replace(/\nZahvaljujemo se putnicima na razumevanju\.?$/i,'');
+  let heading=title;
+  if(/^Izmena saobraćaja (?:voza|vozova) iz sistema BG:voz\.?$/i.test(title)){
+    const numbers=[...new Set(Array.from(body.matchAll(/\bvoz\s+br\.?\s*(\d{3,5})\b/gi),m=>m[1]))];
+    if(numbers.length && numbers.length<=3)heading='Izmena · BG:voz '+numbers.join(', ').replace(/, (\d+)$/,' i $1');
+  }
+  const relevant=/\bbg[\s.\-:]*voz|krnja[čc]|vukov(?:og|om)?\s+spomen|\bov[čc][auei]\b/i.test(title+' '+body);
+  const url=new URL(item.link);
+  if(url.origin!=='https://www.srbvoz.rs')return;
+  return {title,heading,body,relevant,url:url.href,time:p.hour+':'+p.minute};
+}
+const notices=$('notices');
+let noticeDay='',noticeItems=[],checkedAt=0,nextCheck=0,fetching=false,failed=false,allNotices=false;
+function showNotices(){
+  const relevant=noticeItems.filter(item=>item.relevant);
+  const list=$('noticeList'),badge=$('noticeBadge');
+  badge.hidden=!relevant.length;
+  badge.textContent=relevant.length;
+  $('noticeBtn').setAttribute('aria-label','Današnja obaveštenja za BG:voz'+(checkedAt?' ('+relevant.length+')':''));
+  $('noticeDate').textContent='Srbijavoz · '+noticeDay.split('-').reverse().join('.')+'.';
+  $('noticeBG').textContent=checkedAt?'BG:voz ('+relevant.length+')':'BG:voz';
+  $('noticeAll').textContent=checkedAt?'Sva ('+noticeItems.length+')':'Sva';
+  $('noticeBG').setAttribute('aria-pressed',String(!allNotices));
+  $('noticeAll').setAttribute('aria-pressed',String(allNotices));
+  const p=checkedAt && localParts(new Date(checkedAt));
+  $('noticeUpdated').textContent=p?'Provereno u '+p.hour+':'+p.minute:fetching?'Provera u toku…':'';
+  list.replaceChildren();
+  function message(text){
+    const line=document.createElement('p');
+    line.textContent=text;
+    list.append(line);
+  }
+  if(failed){
+    message(checkedAt?'Osvežavanje nije uspelo. Prikazane su ranije današnje objave.':'Obaveštenja trenutno nisu dostupna. Proveri zvanični red vožnje.');
+    const retry=document.createElement('button');
+    retry.id='noticeRetry';retry.textContent='Pokušaj ponovo';
+    retry.onclick=()=>updateNotices(true);
+    list.append(retry);
+  }
+  const items=allNotices?noticeItems:relevant;
+  if(!failed && !items.length)message(!checkedAt?'Učitavam obaveštenja…':
+    allNotices?'Danas još nema objavljenih obaveštenja.':'Danas još nema objava za BG:voz.');
+  for(const item of items){
+    const article=$('noticeArticle').content.firstElementChild.cloneNode(true);
+    article.querySelector('time').textContent=item.time;
+    article.querySelector('a').href=item.url;
+    article.querySelector('a').setAttribute('aria-label','Izvor · '+item.title);
+    article.querySelector('h3').textContent=item.heading;
+    article.querySelector('p').textContent=item.body;
+    list.append(article);
+  }
+}
+async function updateNotices(force=false){
+  const day=localParts(new Date()).key;
+  if(day!==noticeDay){
+    noticeDay=day;noticeItems=[];checkedAt=nextCheck=0;failed=allNotices=false;
+    showNotices();
+  }
+  if(fetching || document.hidden || (!force && Date.now()<nextCheck))return;
+  fetching=true;
+  if(!checkedAt || failed){failed=false;showNotices();}
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),12000);
+  try{
+    const items=[];
+    let page=1,pages=1;
+    do{
+      // Parametar after isključuje samu granicu. Uključi i objave tačno u ponoć.
+      const since=new Date(Date.parse(day+'T00:00:00Z')-1000).toISOString().slice(0,19);
+      const url=noticeSource+'?after='+since+'&per_page=100&_fields=date_gmt,title,content,link&page='+page;
+      const response=await fetch(url,{signal:controller.signal,referrerPolicy:'no-referrer'});
+      if(!response.ok)throw new Error();
+      const rows=await response.json();
+      if(!Array.isArray(rows))throw new Error();
+      items.push(...rows.map(row=>readNotice(row,day)).filter(Boolean));
+      pages=Number(response.headers.get('X-WP-TotalPages'))||1;
+    }while(++page<=pages);
+    if(day!==localParts(new Date()).key)return;
+    noticeItems=items;
+    checkedAt=Date.now();nextCheck=checkedAt+300000;
+    failed=false;
+  }catch{
+    failed=true;nextCheck=Date.now()+60000;
+  }finally{
+    clearTimeout(timeout);fetching=false;
+    if(day!==localParts(new Date()).key)updateNotices(true);
+    else showNotices();
+  }
+}
+$('noticeBtn').addEventListener('click',()=>{
+  allNotices=false;
+  showNotices();
+  notices.showModal();
+  $('noticeList').scrollTop=0;
+  updateNotices(!!checkedAt && Date.now()-checkedAt>60000);
+});
+$('noticeClose').onclick=()=>notices.close();
+notices.addEventListener('click',e=>{
+  if(e.target!==notices)return;
+  const r=notices.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)notices.close();
+});
+for(const id of ['noticeBG','noticeAll'])$(id).onclick=()=>{
+  allNotices=id==='noticeAll';
+  showNotices();
+  $('noticeList').scrollTop=0;
+};
+updateNotices();
+setInterval(updateNotices,15000);
 </script>
 </body>
 </html>
