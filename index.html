@@ -10,18 +10,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--paper:#101411;--white:#191f1b;--ink:#f1f4ef;--muted:#a4afa5;--line:#303a32;--green:#c8f36c;--forest:#1e3024;--deep:#162e21;--soft:#29372d;--warn:#f1ce87;--warnbg:#302719;--font:'Geist',Arial,sans-serif}
+:root{color-scheme:dark;--paper:#101411;--white:#191f1b;--ink:#f1f4ef;--muted:#a4afa5;--line:#303a32;--green:#c8f36c;--soft:#29372d;--warn:#f1ce87;--warnbg:#302719;--font:'Geist',Arial,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 var(--font);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:focus-visible,a:focus-visible{outline:3px solid #3e7143;outline-offset:4px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:4px}
 button{transition:background .18s,transform .18s,border-color .18s}
 button:active{transform:scale(.985)}
 svg{flex-shrink:0;vertical-align:middle}
 .shell{width:min(1160px,100%);margin:auto;padding:0 38px}
 header{height:86px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
-.mark{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:var(--forest);color:var(--green);flex-shrink:0}
+.mark{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:var(--green);color:#17231a;flex-shrink:0}
 .brand-name{font-size:17px;line-height:1.1;font-weight:800;letter-spacing:-.055em}
 .brand-meta{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.09em;text-transform:uppercase;margin-top:4px}
 .header-right{display:flex;gap:10px;align-items:center}
@@ -31,69 +31,69 @@ header{height:86px;display:flex;align-items:center;justify-content:space-between
 .icon-btn{height:42px;width:42px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;border-radius:50%}
 .icon-btn:hover{background:var(--soft)}
 main{padding:38px 0 32px}
-.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:8px}
-.eyebrow::before{content:'';width:7px;height:7px;background:#648d49;border-radius:50%}
-.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px}
-h1{font-size:clamp(34px,5vw,57px);letter-spacing:-.075em;line-height:1.05;margin:8px 0 0;font-weight:700}
-.intro-note{font-size:13px;color:var(--muted);max-width:210px;margin:0 0 4px}
+h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.055em;line-height:1.05;margin:0 0 22px;font-weight:700}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:24px;align-items:start}
 .left,.right{min-width:0}
-.route-picker{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:16px}
-.picker-label{font-size:10px;color:var(--muted);letter-spacing:.1em;font-weight:700;text-transform:uppercase;margin:0 0 10px 4px}
-.route-control{display:grid;grid-template-columns:1fr 46px 1fr;align-items:stretch;gap:5px}
-.station{padding:9px 4px;min-width:0}
-.station small{font-size:11px;color:var(--muted);display:block;margin-bottom:4px}
-.station strong{font-size:clamp(14px,1.7vw,18px);font-weight:700;letter-spacing:-.045em;display:block;line-height:1.25}
-.swap{align-self:center;justify-self:center;background:var(--soft);border:0;border-radius:50%;width:43px;height:43px;display:grid;place-items:center;color:var(--forest)}
-.swap:hover{background:var(--green)}
-.route-options{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--paper);border-radius:12px;padding:4px;margin-top:13px}
-.dir-btn{border:1px solid transparent;border-radius:9px;background:transparent;padding:8px 5px;font-size:11px;font-weight:600;color:var(--muted);line-height:1.3}
-.dir-btn[aria-pressed="true"]{background:var(--white);border-color:var(--line);color:var(--ink);box-shadow:0 1px 3px #15221908}
-.warning{display:none;color:var(--warn);background:var(--warnbg);border:1px solid #ead7ab;border-radius:14px;padding:12px 14px;font-size:12px;margin-bottom:14px}
+
+/* Izbor smera */
+.route-picker{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
+.route-control{display:grid;grid-template-columns:1fr 44px 1fr;align-items:center;gap:8px}
+.station{min-width:0}
+.station:last-child{text-align:right}
+.station small{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+.station strong{font-size:clamp(16px,1.8vw,20px);font-weight:650;letter-spacing:-.035em;display:block;line-height:1.25}
+.swap{background:var(--soft);border:0;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;color:var(--green)}
+.swap:hover{background:var(--green);color:var(--paper)}
+.find-btn{width:100%;background:var(--green);color:#152219;border:0;border-radius:14px;min-height:52px;padding:13px 18px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:700;margin-bottom:18px}
+.find-btn:hover{background:#d7fa92}
+.warning{display:none;color:var(--warn);background:var(--warnbg);border:1px solid #655133;border-radius:14px;padding:12px 14px;font-size:12px;margin-bottom:14px}
 .warning.visible{display:block}
-.hero{background:var(--forest);color:#fff;border-radius:25px;padding:25px;position:relative;overflow:hidden;min-height:285px}
-.hero::after{content:'';position:absolute;width:250px;height:250px;border:1px solid #ffffff12;border-radius:50%;right:-155px;top:-110px;box-shadow:0 0 0 24px #ffffff06,0 0 0 48px #ffffff04;pointer-events:none}
-.hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
-.hero-label{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#d4e2d0}
-.train-badge{font-size:10px;font-weight:700;color:var(--green);border:1px solid #c8f36c66;padding:5px 8px;border-radius:6px;white-space:nowrap}
-.countdown{font-size:clamp(76px,9vw,112px);letter-spacing:-.095em;font-weight:700;line-height:1.06;font-variant-numeric:tabular-nums;color:var(--green);margin:17px 0 3px;display:flex;align-items:baseline;gap:10px}
-.countdown .unit{font-size:24px;letter-spacing:-.045em;font-weight:500;color:var(--green)}
-.countdown.long{font-size:clamp(42px,6vw,66px);letter-spacing:-.07em}
-.hero-caption{font-size:14px;color:#e0eade;font-weight:500}
-.hero-times{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;border-top:1px solid #ffffff25;padding-top:18px;margin-top:23px}
-.hero-times small{font-size:11px;color:#d0dfd0;display:block}
-.hero-times strong{display:block;font-size:31px;font-weight:600;letter-spacing:-.055em;line-height:1.25;font-variant-numeric:tabular-nums}
+
+/* Sledeći polazak */
+.hero{background:#1c3023;border:1px solid #354d38;border-radius:22px;padding:24px;scroll-margin-top:20px}
+.hero:focus{outline:none}
+.hero-top,.board-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hero-label{font-size:12px;font-weight:650;letter-spacing:.065em;text-transform:uppercase;color:#d4e2d0}
+.train-badge{font-size:13px;font-weight:600;color:var(--green);background:#c8f36c10;border:1px solid #c8f36c33;padding:5px 10px;border-radius:20px;white-space:nowrap}
+.countdown{display:flex;align-items:baseline;gap:10px;font-size:clamp(64px,8vw,92px);letter-spacing:-.07em;font-weight:700;line-height:1.08;color:var(--green);margin:12px 0 22px}
+.countdown .unit{font-size:26px;letter-spacing:-.035em;font-weight:500}
+.countdown.long{font-size:clamp(35px,5vw,55px);letter-spacing:-.055em}
+.hero-times{display:grid;grid-template-columns:1fr minmax(40px,.8fr) 1fr;gap:10px;align-items:center;border-top:1px solid #ffffff25;padding-top:18px}
+.hero-times small{font-size:11px;font-weight:600;letter-spacing:.06em;color:#b9cbb9}
+.hero-times strong{display:block;font-size:36px;font-weight:650;letter-spacing:-.045em;line-height:46px}
 .hero-times>div:last-child{text-align:right}
-.hero-times>svg{color:#91ab92}
-.hero-dest{display:flex;align-items:center;gap:7px;color:#d4e2d0;font-size:12px;margin-top:13px}
-.hero-dest strong{color:#fff;font-weight:600}
-.empty-hero{display:flex;flex-direction:column;justify-content:center;min-height:285px}
-.empty-hero h2{font-size:34px;letter-spacing:-.055em;line-height:1.1;margin:14px 0}
+.hero-times>div:last-child strong{font-size:26px;font-weight:500;color:#c5d1c5}
+.station-caption{display:block;font-size:13px;color:#c5d1c5;line-height:1.35}
+.route-line{height:2px;background:#56725a;display:flex;align-items:center;justify-content:space-between}
+.route-line::before,.route-line::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.route-line::after{background:#1c3023;border:2px solid #90ab95}
+.empty-hero{display:flex;flex-direction:column;justify-content:center;min-height:185px}
+.empty-hero h2{font-size:27px;letter-spacing:-.045em;line-height:1.1;margin:14px 0}
 .empty-hero p{color:#d4e2d0;margin:0}
-.quote{padding:22px 5px 0}
-.quote-label{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
-.quote p{margin:8px 0 6px;max-width:390px;font-size:15px;line-height:1.6;letter-spacing:-.015em}
-.quote cite{font-size:12px;color:var(--muted);font-style:normal}
-.board{border:1px solid var(--line);background:var(--white);border-radius:24px;padding:22px;overflow:hidden}
-.board-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.board h2{margin:0;font-weight:700;font-size:23px;letter-spacing:-.055em;line-height:1.2}
+
+/* Tabla polazaka */
+.board{border:1px solid var(--line);background:var(--white);border-radius:22px;padding:22px}
+.board h2{margin:0;font-weight:700;font-size:23px;letter-spacing:-.045em;line-height:1.2}
 .board-sub{color:var(--muted);font-size:12px;margin-top:4px}
-.refresh{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 10px;color:var(--forest);font-size:11px;font-weight:700}
-.refresh:hover{background:var(--soft)}
-.table-head,.train-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.35fr) minmax(0,.75fr);gap:12px;align-items:center}
-.table-head{font-size:10px;letter-spacing:.075em;color:var(--muted);font-weight:700;text-transform:uppercase;border-bottom:1px solid var(--line);padding:18px 0 9px}
-.table-head span:last-child{text-align:right}
-.train-row{padding:14px 0;border-bottom:1px solid #edf0e9;min-height:73px}
-.train-row:last-child{border:0}
-.train-times{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;line-height:1.3}
-.train-times strong{font-size:21px;letter-spacing:-.055em;font-variant-numeric:tabular-nums;font-weight:700}
-.train-times small{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.train-destination{min-width:0}
-.train-destination strong{font-size:13px;font-weight:650;display:block;overflow-wrap:anywhere;line-height:1.3}
-.train-destination small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-.wait{text-align:right;font-size:14px;font-weight:650;letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.wait.soon{color:#285d2e}
-.next-row{background:#f1f7e8;margin:0 -10px;padding:14px 10px;border-radius:9px;border-bottom:0}
+.refresh{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:transparent;border-radius:12px;min-height:42px;padding:0 12px;color:var(--muted);font-size:12px;font-weight:600}
+.refresh:hover{background:var(--soft);color:var(--ink)}
+.board-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin:12px 0 4px}
+.board-tab{border:0;border-bottom:2px solid transparent;background:transparent;min-height:46px;color:var(--muted);font-weight:600;margin-bottom:-1px}
+.board-tab:hover{color:var(--ink)}
+.board-tab[aria-pressed="true"]{color:var(--green);border-color:var(--green)}
+.table-head,.train-row{display:grid;grid-template-columns:30% 1fr auto;gap:8px;align-items:center}
+.table-head{font-size:11px;font-weight:600;color:var(--muted);padding:14px 0 10px}
+.table-head span:last-child,.arrival{text-align:right}
+.train-row{padding:11px 0;border-bottom:1px solid var(--line)}
+.train-row:last-child{border-bottom:0}
+.departure strong{display:block;font-size:26px;line-height:1.12;font-weight:700;letter-spacing:-.045em}
+.departure small{font-size:12px;color:var(--muted);display:block;margin-top:3px;line-height:1.25}
+.train-destination{font-size:15px;letter-spacing:-.015em;line-height:1.3;font-weight:550}
+.arrival{font-size:15px;color:var(--muted);font-weight:400}
+.departure,.arrival,.countdown,.hero-times strong{font-variant-numeric:tabular-nums}
+.next-row{background:#263b27;margin:0 -10px;padding:12px 10px;border-radius:12px;border:0}
+.next-row .departure strong,.departure small.soon{color:var(--green)}
+.past-row{color:#c6d0c7}
 .board-empty{color:var(--muted);padding:35px 0;text-align:center;font-size:13px}
 .show-more{width:100%;border:1px solid var(--line);background:var(--paper);padding:12px;border-radius:11px;margin-top:12px;font-size:12px;font-weight:700}
 .show-more:hover{background:var(--soft)}
@@ -101,54 +101,70 @@ h1{font-size:clamp(34px,5vw,57px);letter-spacing:-.075em;line-height:1.05;margin
 .board-foot{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}
 footer{border-top:1px solid var(--line);padding:17px 0 25px;display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}
 dialog{border:1px solid var(--line);border-radius:24px;max-width:min(450px,calc(100% - 32px));width:100%;padding:26px;color:var(--ink);background:var(--white);max-height:85dvh;overflow:auto}
-dialog::backdrop{background:#15221970;backdrop-filter:blur(3px)}
+dialog::backdrop{background:#050805b5;backdrop-filter:blur(3px)}
 .modal-head{display:flex;align-items:center;justify-content:space-between}
 .modal-head h2{font-size:25px;margin:0;letter-spacing:-.05em}
 dialog p{color:var(--muted);font-size:13px;line-height:1.75}
 dialog strong{color:var(--ink)}
 
-@media(max-width:799px){.shell{padding:0 20px}header{height:74px}.layout{grid-template-columns:1fr;gap:18px}main{padding:25px 0}.intro{margin-bottom:18px}.intro-note{display:none}.hero{min-height:0}.quote{display:none}.mobile-quote{display:block!important}.board{padding:18px}.route-picker{padding:13px}.hero{padding:22px}.station strong{font-size:17px}footer{flex-direction:column;gap:3px}}
-.mobile-quote{display:none}
-@media(max-width:390px){.shell{padding:0 14px}.brand-name{font-size:14px}.mark{width:36px;height:36px;border-radius:11px}.brand{gap:8px}.header-right{gap:7px}#clock{font-size:17px}#dateDisplay{font-size:10px}.icon-btn{width:36px;height:36px}.board{padding:14px}.table-head,.train-row{gap:7px}.train-times strong{font-size:19px}.train-times small{font-size:11px}.train-destination strong{font-size:12px}.wait{font-size:12px}.hero-times strong{font-size:28px}.station strong{font-size:15px}}
+@media(min-width:800px) and (max-width:920px){
+  .shell{padding:0 22px}
+  .layout{gap:18px}
+  .route-picker{padding:14px}
+  .hero,.board{padding:18px}
+  .hero-times{grid-template-columns:1fr .6fr 1fr}
+}
+@media(max-width:799px){
+  .shell{padding:0 18px}
+  header{height:74px}
+  main{padding:24px 0}
+  h1{margin-bottom:16px}
+  .layout{grid-template-columns:1fr;gap:16px}
+  .route-picker{padding:14px}
+  .station strong{font-size:17px}
+  .hero{padding:20px;scroll-margin-top:14px}
+  .hero-times strong{font-size:33px;line-height:42px}
+  .hero-times>div:last-child strong{font-size:23px}
+  .station-caption{font-size:12px}
+  .board{padding:18px}
+  .board h2{font-size:21px}
+  .refresh{width:42px;padding:0}
+  .refresh span{display:none}
+  .departure strong{font-size:23px}
+  .arrival{font-size:14px}
+  .train-destination{font-size:14px}
+  footer{flex-direction:column;gap:3px}
+}
+@media(max-width:420px){
+  .shell{padding:0 14px}
+  .brand-name{font-size:14px}
+  .mark{width:36px;height:36px;border-radius:11px}
+  .brand{gap:8px}
+  .header-right{gap:7px}
+  #clock{font-size:17px}
+  #dateDisplay{font-size:10px}
+  .station strong{font-size:15px}
+  .station small{font-size:11px}
+  .board,.hero{padding:16px}
+  .hero-times{grid-template-columns:1fr minmax(30px,.5fr) 1fr;gap:6px;padding-top:12px}
+  .hero-label{font-size:11px}
+  .train-badge{font-size:12px;padding:4px 8px}
+  .countdown{margin:8px 0 16px}
+  .table-head,.train-row{grid-template-columns:28% 1fr auto}
+}
+@media(max-width:359px){
+  header{gap:8px}
+  .brand-name{font-size:13px}
+  .brand-meta{font-size:9px}
+  .mark{width:32px;height:32px}
+  .hero,.board,.route-picker{padding:12px}
+  .station strong,.train-destination{font-size:13px}
+  .station small,.hero-label{font-size:10px}
+  .station-caption,.departure small{font-size:11px}
+  .train-badge{font-size:11px}
+  .board h2{font-size:19px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-
-.mark{background:var(--green);color:#17231a}
-.intro{margin-bottom:22px}h1{margin:0;font-size:clamp(32px,5vw,48px);letter-spacing:-.055em}
-.route-picker{padding:18px;margin-bottom:12px;border-radius:18px}
-.station{padding:2px 0}.station small{font-size:11px}.station strong{font-size:clamp(16px,2vw,20px);letter-spacing:-.035em}
-.swap{background:var(--soft);color:var(--green)}.swap:hover{background:var(--green);color:var(--paper)}
-.find-btn{width:100%;background:var(--green);color:#152219;border:0;border-radius:14px;min-height:54px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:750;margin-bottom:18px}
-.find-btn:hover{background:#d7fa92}button:focus-visible{outline-color:var(--green)}
-.warning{border-color:#655133}
-.hero{min-height:0;background:#1c3023;border:1px solid #354d38;border-radius:22px;padding:24px;scroll-margin-top:20px}
-.hero:focus{outline:none}.hero::after{display:none}
-.hero-label{font-size:12px;letter-spacing:.07em}
-.train-badge{font-size:12px;letter-spacing:0;font-weight:600;border-color:#75925066;background:#c8f36c0b}
-.countdown{font-size:clamp(64px,8vw,92px);margin:13px 0 2px;letter-spacing:-.07em}
-.countdown.long{font-size:clamp(35px,5vw,55px)}
-.hero-caption{color:#bbcabc;font-size:13px}
-.hero-times{margin-top:20px;padding-top:17px}
-.hero-times small{font-size:11px;letter-spacing:.08em;color:#b9cbb9}
-.hero-times strong{font-size:36px;font-weight:650}
-.station-caption{display:block;font-size:12px;color:#c5d1c5;line-height:1.35;margin-top:2px}
-.empty-hero{min-height:185px}.empty-hero h2{font-size:27px}
-.board{border-radius:22px}.refresh{color:var(--muted)}.refresh:hover{color:var(--ink)}
-.board-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--paper);border:1px solid var(--line);padding:4px;border-radius:12px;margin-top:18px}
-.board-tab{border:1px solid transparent;background:transparent;border-radius:8px;min-height:39px;color:var(--muted);font-weight:650;font-size:13px}
-.board-tab[aria-pressed="true"]{background:var(--soft);color:var(--green);border-color:#415140}
-.table-head,.train-row{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1.15fr);gap:10px}
-.table-head{font-size:10px;letter-spacing:.035em;padding-top:16px}.table-head span:last-child{text-align:left}
-.train-row{border-color:var(--line);min-height:66px;padding:11px 0}
-.departure strong,.arrival{font-size:23px;font-weight:650;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1.2}
-.departure small{font-size:11px;color:var(--muted);display:block;margin-top:4px;line-height:1.2}
-.departure small.soon{color:var(--green)}.arrival{color:#c6d0c7;font-size:20px;font-weight:550}
-.train-destination strong{font-size:13px;font-weight:600}
-.next-row{background:#263b27;margin:0 -9px;padding:11px 9px;border-radius:10px;border:0}
-.next-row .departure strong{color:var(--green)}
-.past-row .departure strong,.past-row .arrival,.past-row .train-destination strong{color:var(--muted)}
-dialog::backdrop{background:#050805b5}
-@media(max-width:799px){.hero{padding:21px;scroll-margin-top:14px}.board{padding:17px}.intro{margin-bottom:16px}.layout{gap:18px}.route-picker{padding:14px}.station strong{font-size:17px}.hero-times strong{font-size:33px}}
-@media(max-width:390px){.table-head,.train-row{gap:7px}.departure strong{font-size:21px}.arrival{font-size:19px}.train-destination strong{font-size:12px}.station strong{font-size:15px}.station small{font-size:10px}.hero-times strong{font-size:30px}}
 </style>
 </head>
 <body>
@@ -158,7 +174,7 @@ dialog::backdrop{background:#050805b5}
   <div class="header-right"><div class="time-top"><div id="clock">--:--</div><div id="dateDisplay"></div></div><button class="icon-btn" id="infoBtn" aria-label="O aplikaciji"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></button></div>
 </header>
 <main>
-  <div class="intro"><div><h1>Red vožnje</h1></div></div>
+  <h1>Red vožnje</h1>
   <div class="layout">
     <section class="left" aria-label="Sledeći polazak">
       <div class="route-picker">
@@ -175,7 +191,7 @@ dialog::backdrop{background:#050805b5}
       <div class="board">
         <div class="board-head"><div><h2>Tabla polazaka</h2><div class="board-sub" id="boardSub">Danas · po redu vožnje</div></div><button class="refresh" id="refreshBtn" aria-label="Osveži polaske"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 8a7 7 0 0 1 12-2l2 6M4 12l2 6a7 7 0 0 0 12-2"/></svg><span>Osveži</span></button></div>
         <div class="board-tabs" role="group" aria-label="Prikaz polazaka"><button id="upcomingBtn" class="board-tab" aria-pressed="true">Naredni</button><button id="pastBtn" class="board-tab" aria-pressed="false">Prošli</button></div>
-        <div class="table-head"><span>Polazak</span><span>Dolazak</span><span>Krajnja stanica</span></div>
+        <div class="table-head"><span>Polazak</span><span>Krajnja stanica</span><span>Dolazak</span></div>
         <div id="trainList"></div>
         <button class="show-more" id="moreBtn" hidden>Prikaži sve polaske</button>
         <div class="board-foot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Planirana vremena, ne praćenje uživo.</span></div>
@@ -365,14 +381,14 @@ function render(now=new Date()){
   }else{
     const m=next.mins-p.mins;
     const countdown=m===0?'<span>Odmah</span>':m<60?'<span>'+m+'</span><span class="unit">min</span>':'<span>'+Math.floor(m/60)+' h '+(m%60?m%60+' min':'')+'</span>';
-    $('hero').innerHTML='<div class="hero-top"><span class="hero-label">Sledeći polazak</span><span class="train-badge">'+destinations[next.dest]+'</span></div>'+
-    '<div class="countdown '+(m===0||m>=60?'long':'')+'">'+countdown+'</div><div class="hero-caption">'+(m===0?'Planiran za ovaj minut':'Do polaska')+'</div>'+
-    '<div class="hero-times"><div><small>POLAZAK</small><strong>'+next.time+'</strong><span class="station-caption">'+from+'</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><div><small>DOLAZAK</small><strong>'+next.arrival+'</strong><span class="station-caption">'+to+'</span></div></div>';
+    $('hero').innerHTML='<div class="hero-top"><span class="hero-label">Sledeći polazak'+(m>0?' za':'')+'</span><span class="train-badge">'+destinations[next.dest]+'</span></div>'+
+    '<div class="countdown '+(m===0||m>=60?'long':'')+'">'+countdown+'</div>'+
+    '<div class="hero-times"><div><small>POLAZAK</small><strong>'+next.time+'</strong><span class="station-caption">'+from+'</span></div><span class="route-line" aria-hidden="true"></span><div><small>DOLAZAK</small><strong>'+next.arrival+'</strong><span class="station-caption">'+to+'</span></div></div>';
   }
   const list=showAll?shown:shown.slice(0,7);
   $('trainList').innerHTML=list.length?list.map((t,i)=>{
     const w=t.mins-p.mins, state=isPast?'Pre '+waitText(-w):w===0?'Odmah':'Za '+waitText(w);
-    return '<div class="train-row '+(isPast?'past-row':i===0?'next-row':'')+'"><div class="departure"><strong>'+t.time+'</strong><small class="'+(!isPast&&w<=10?'soon':'')+'">'+state+'</small></div><div class="arrival">'+t.arrival+'</div><div class="train-destination"><strong>'+destinations[t.dest]+'</strong></div></div>';
+    return '<div class="train-row '+(isPast?'past-row':i===0?'next-row':'')+'"><div class="departure"><strong>'+t.time+'</strong><small class="'+(!isPast&&w<=10?'soon':'')+'">'+state+'</small></div><div class="train-destination">'+destinations[t.dest]+'</div><div class="arrival" title="Dolazak na stanicu '+to+'">'+t.arrival+'</div></div>';
   }).join(''):'<div class="board-empty">'+(expired?'Nema dostupnih polazaka.':isPast?'Još nema prošlih polazaka danas.':'Nema više polazaka danas.')+'</div>';
   $('moreBtn').hidden=shown.length<=7;
   $('moreBtn').textContent=showAll?'Prikaži manje':'Prikaži još '+(shown.length-7)+' polazaka';
